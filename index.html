@@ -491,7 +491,8 @@ async function api(action,payload={}){
   let j;try{j=await r.json()}catch(e){throw {erro:"resposta"}}
   if(!j.ok)throw j;return j;
 }
-function applyData(d){setRaw(d.items||[]);dias=d.dias||{};itemsLoaded=diasLoaded=true;render()}
+let lastJSON="";
+function applyData(d){const js=JSON.stringify(d);if(js===lastJSON&&itemsLoaded)return;lastJSON=js;setRaw(d.items||[]);dias=d.dias||{};itemsLoaded=diasLoaded=true;render()}
 async function cloudWrite(action,payload){
   pendingWrites++;setStore("warn","Salvando…");
   try{const j=await api(action,payload);pendingWrites--;setStore("ok","Salvo na nuvem");if(pendingWrites===0&&j.dados)applyData(j.dados)}
@@ -746,7 +747,15 @@ function renderContato(){
 
 /* ---------- render ---------- */
 const NAV=[["painel","Painel e calendário"],["prazo","Prazos"],["docs","Documentos e pastas"],["ponto","Registro de ponto"]];
-function render(){
+/* guarda a posição da rolagem das listas, para a tela não pular para o topo quando algo é salvo */
+function keepScroll(fn){
+  const sel=[".drawer-b",".daylist"];const pos=sel.map(q=>{const el=document.querySelector(q);return el?el.scrollTop:0});
+  const wy=window.scrollY;fn();
+  sel.forEach((q,i)=>{const el=document.querySelector(q);if(el&&pos[i])el.scrollTop=pos[i]});
+  if(Math.abs(window.scrollY-wy)>2)window.scrollTo(0,wy);
+}
+function render(){keepScroll(renderNow)}
+function renderNow(){
   ensureRecorrentes();
   tabs.innerHTML=NAV.map(([k,l])=>{const n=k==="painel"?dayProgress().pct+"%":k==="ponto"?null:items.filter(i=>i.tipo===k&&!isDone(i)).length;
     return `<button class="tab" data-v="${k}" aria-current="${view===k}"><span>${l}</span>${n===null?"":`<span class="n">${n}</span>`}</button>`}).join("");
