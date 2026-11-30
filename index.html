@@ -105,12 +105,16 @@ h2{font-family:var(--display);font-weight:400;font-size:24px;margin:0;text-wrap:
 .dots i{width:8px;height:8px;border-radius:50%}
 .day{cursor:pointer}.day:hover{background:var(--soft)}
 .day .cnt{margin-left:auto;font-size:10.5px;font-weight:700;color:var(--muted)}
-.drawer-bg{position:fixed;inset:0;background:rgba(40,10,25,.32);z-index:40;display:flex;justify-content:flex-end}
-.drawer{width:min(560px,100%);height:100%;overflow-y:auto;background:var(--bg);padding:20px max(16px,env(safe-area-inset-right,0px)) 40px 20px;padding-top:calc(20px + env(safe-area-inset-top,0px));display:flex;flex-direction:column;gap:12px;border-left:1px solid var(--line)}
+.drawer-bg{position:fixed;inset:0;background:rgba(40,10,25,.38);z-index:40;display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) 16px}
+.drawer{width:min(980px,100%);max-height:calc(100vh - 40px);display:flex;flex-direction:column;overflow:hidden;background:var(--bg)}
+.drawer-h{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start;padding:18px 20px 12px;border-bottom:1px solid var(--line);background:var(--surface)}
+.drawer-b{overflow-y:auto;padding:14px 20px 24px;display:flex;flex-direction:column;gap:12px}
+.drawer-b .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(420px,100%),1fr));gap:10px;align-items:start}
 .drawer h3{margin:0;font-family:var(--display);font-weight:400;font-size:22px;text-transform:capitalize}
 .grp{font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700;margin-top:4px}
 /* calendário */
-.cal-wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px}
+.cal-wrap{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:14px;align-items:start}
+.daylist{max-height:900px;overflow-y:auto}
 @media (max-width:1000px){.cal-wrap{grid-template-columns:minmax(0,1fr)}}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
 .cal-top{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;gap:8px;flex-wrap:wrap}
@@ -118,7 +122,7 @@ h2{font-family:var(--display);font-weight:400;font-size:24px;margin:0;text-wrap:
 .cal-scroll{overflow-x:auto}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(92px,1fr));border-top:1px solid var(--line);min-width:650px}
 .dow{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:6px 8px;border-bottom:1px solid var(--line)}
-.day{min-height:96px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:5px;display:flex;flex-direction:column;gap:3px;background:transparent;border-top:0;border-left:0;text-align:left;vertical-align:top}
+.day{min-height:78px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:5px;display:flex;flex-direction:column;gap:3px;background:transparent;border-top:0;border-left:0;text-align:left;vertical-align:top}
 .day:nth-child(7n){border-right:0}
 .day.out{opacity:.45}
 .day.sel{background:var(--soft)}
@@ -179,6 +183,82 @@ h2{font-family:var(--display);font-weight:400;font-size:24px;margin:0;text-wrap:
 .ot-bar span{display:block;height:100%;background:#fff;border-radius:99px;transition:width 1s linear}
 .ot .btn{background:#fff;color:var(--red);border-color:#fff}
 @media (prefers-reduced-motion:no-preference){.ot{animation:otp 2s ease-in-out infinite}@keyframes otp{50%{background:color-mix(in srgb,var(--red) 85%,#000)}}}
+.hero{padding:18px 20px;display:flex;flex-direction:column;gap:14px;background:linear-gradient(135deg,var(--accent-soft),var(--surface) 65%)}
+.hero-top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.hero h2{font-size:26px}.hero p{margin:4px 0 0;color:var(--muted);max-width:62ch}
+.carga{display:flex;flex-direction:column;gap:3px;align-items:flex-end;min-width:120px}
+.carga b{font-family:var(--display);font-weight:400;font-size:22px;line-height:1}
+.carga .seg{display:flex;gap:4px}.carga .seg i{width:26px;height:8px;border-radius:99px}
+.hchips{display:flex;flex-wrap:wrap;gap:8px}
+.hc{position:relative;display:inline-flex;align-items:baseline;gap:6px;border:1.5px solid color-mix(in srgb,var(--c) 45%,transparent);background:color-mix(in srgb,var(--c) 12%,var(--surface));color:var(--fg);border-radius:99px;padding:7px 14px;font-weight:600;font-size:13px}
+.hc b{font-family:var(--display);font-weight:400;font-size:20px;color:var(--c);line-height:1}
+.hc.zero{opacity:.4;border-style:dashed;background:transparent}
+.hc .pop{display:none;position:absolute;left:0;top:calc(100% + 6px);z-index:20;width:min(360px,80vw);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:0 12px 30px rgba(120,40,70,.18);text-align:left;font-weight:400;font-size:12.5px}
+.hc:hover .pop,.hc:focus-visible .pop{display:block}
+.pop ul{margin:0 0 6px;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px}
+.pop .tag{margin:0 4px 0 0;font-size:9.5px}
+.wk-panel{padding-bottom:4px}
+.wk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) repeat(2,minmax(0,.75fr));gap:8px;padding:0 12px 4px}
+@media (max-width:900px){.wk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.wk{grid-template-columns:minmax(0,1fr)}}
+.wcol{display:flex;flex-direction:column;gap:5px;align-items:stretch;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:8px;min-height:130px;min-width:0}
+.wcol:hover{border-color:var(--accent)}
+.wcol.today{border:2px solid var(--accent);background:color-mix(in srgb,var(--accent) 6%,var(--surface))}
+.wcol.wend{background:color-mix(in srgb,var(--line) 25%,var(--surface))}
+.wcol.wdhol{background:repeating-linear-gradient(135deg,var(--accent-soft) 0 7px,var(--surface) 7px 14px)}
+.wl{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}.wl b{color:var(--fg)}
+.wchip{display:block;border-radius:8px;padding:5px 7px;font-size:12px;line-height:1.3;border-left:3px solid var(--kc);background:var(--kb);color:var(--fg);overflow-wrap:anywhere}
+.wk-t{display:block;font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--kc)}
+.k-prazo{--kc:var(--accent);--kb:var(--accent-soft)}
+.k-nofatal{--kc:var(--red);--kb:var(--red-soft)}
+.k-fatal{--kc:var(--red);--kb:transparent}
+.wchip.k-fatal{border:1.5px dashed var(--red);border-left-width:3px;border-left-style:solid}
+.k-mensal{--kc:var(--blue);--kb:var(--blue-soft)}
+.k-aud{--kc:var(--green);--kb:var(--green-soft)}
+.k-rot{--kc:var(--amber);--kb:var(--amber-soft)}
+.wchip.done{opacity:.45;text-decoration:line-through}
+.mc{display:block;font-size:10.5px;font-weight:700;border-radius:6px;padding:1px 6px;background:var(--kb);color:var(--kc);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mc.k-fatal{border:1px dashed var(--red)}
+.mc.done{--kb:transparent;--kc:var(--muted);font-weight:500}
+.lg{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-2px;background:var(--kb);border:2px solid var(--kc)}
+.lg.k-fatal{border-style:dashed}
+.lim{color:var(--red)}.lim b{color:var(--red)!important}
+.fld-lim label{color:var(--red)}.fld-lim input{border-color:color-mix(in srgb,var(--red) 50%,var(--line))!important}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media (max-width:640px){.grid3{grid-template-columns:1fr}}
+.nofatal-note{background:var(--red-soft);color:var(--red);border-radius:8px;padding:6px 9px;font-size:12.5px;font-weight:600}
+.obs{white-space:pre-wrap}
+.cklist{display:flex;flex-direction:column;gap:6px}
+.ck{display:flex;gap:9px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:7px 10px;font-size:13px}
+.ck .box{width:16px;height:16px;border-radius:5px;border:1.5px solid var(--muted);display:grid;place-items:center;font-size:11px;flex:none;margin-top:1px}
+.ck.on{background:var(--green-soft);border-color:transparent}.ck.on .box{background:var(--green);border-color:var(--green);color:var(--surface)}
+.ck small{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.t-mensal{background:var(--blue-soft);color:var(--blue)}
+.notas{margin:0;padding:8px 10px;list-style:none;background:var(--soft);border-radius:8px;display:flex;flex-direction:column;gap:4px;font-size:12.5px}
+.notas b{font-family:var(--mono);font-size:11px;margin-right:4px}
+.nota{display:flex;gap:6px}.nota input{flex:1;min-width:0;border:1px solid var(--line);border-radius:8px;padding:6px 9px;background:var(--bg)}
+.ot.rem{background:var(--accent);animation:none}
+.ot .ghost-w{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.sprog{margin-top:16px;display:flex;gap:12px;padding:12px;border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));border-radius:14px;background:linear-gradient(180deg,var(--accent-soft),var(--surface))}
+.vbar{width:18px;min-height:170px;border-radius:99px;background:color-mix(in srgb,var(--accent) 14%,var(--surface));border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);display:flex;align-items:flex-end;overflow:hidden;flex:none}
+.vbar span{display:block;width:100%;border-radius:99px;background:linear-gradient(0deg,var(--accent),var(--accent-2));transition:height .6s cubic-bezier(.2,.8,.2,1);min-height:8px}
+.sprog-t{display:flex;flex-direction:column;gap:2px;min-width:0;font-size:12px}
+.sprog-l{font-weight:700;font-size:12.5px}
+.sprog .pct{font-size:34px}
+.sponto{display:flex;flex-direction:column;gap:3px;margin-top:6px;padding-top:6px;border-top:1px dashed color-mix(in srgb,var(--accent) 35%,var(--line));color:var(--muted)}
+.sponto input{border:1px solid var(--line);border-radius:8px;padding:3px 6px;background:var(--surface);width:100%}
+.sponto .btn{align-self:flex-start;padding-left:0}
+@media (max-width:760px){.sprog{flex-direction:column}.vbar{width:100%;min-height:14px;height:14px;align-items:stretch}.vbar span{height:100%!important;width:var(--w)}}
+.fer{margin-top:10px;display:flex;flex-direction:column;gap:1px;padding:10px 12px;border-radius:14px;border:1px dashed color-mix(in srgb,var(--accent) 45%,var(--line));background:repeating-linear-gradient(135deg,var(--accent-soft) 0 7px,var(--surface) 7px 14px);font-size:12px}
+.fer-l{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--accent)}
+.fer-n{font-size:12.5px;color:var(--fg);line-height:1.35}.fer-n b{font-family:var(--display);font-weight:400;font-size:26px;color:var(--accent);line-height:1.1}
+.fer-nome{font-weight:700;font-size:13px}
+.fer-hoje{font-weight:700;color:var(--accent);margin-bottom:4px}
+.obsbox{background:var(--soft);border-radius:8px;padding:7px 10px;font-size:12.5px;white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;cursor:default;outline:none}
+.obsbox:hover,.obsbox:focus{-webkit-line-clamp:unset;display:block}
+.obs-l{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);margin-right:6px}
+.aud-p{background:var(--green-soft);color:var(--green);border-radius:6px;padding:0 6px}.aud-p b{color:var(--green)!important}
+.auto-d{border:1px dashed var(--line);border-radius:9px;padding:7px 9px;color:var(--muted);font-variant-numeric:tabular-nums}
 .subtabs{display:flex;gap:6px;flex-wrap:wrap}
 .subtab{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:7px 14px;font-weight:600;color:var(--muted)}
 .subtab[aria-current="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
@@ -230,11 +310,13 @@ details summary{cursor:pointer;color:var(--muted);font-weight:600;padding:4px 0}
 </style>
 
 <div class="ot" id="ot" hidden role="alert"></div>
+<div class="ot rem" id="rem" hidden role="status"></div>
 <div class="app">
   <nav>
     <p class="brand">Rotina<br>Pacaembu</p>
     <p class="brand-sub">Prazos, pastas e cadastros</p>
     <div class="tabs" id="tabs"></div>
+    <div id="sideProg"></div>
     <div class="store"><span class="dot" id="storeDot"></span><span id="storeTxt">Conectando…</span></div>
     <div class="actions" id="acct" hidden style="margin-top:8px"><button class="btn small ghost" id="btnSenha">Trocar senha</button><button class="btn small ghost" id="btnSair">Sair</button></div>
   </nav>
@@ -254,12 +336,12 @@ details summary{cursor:pointer;color:var(--muted);font-weight:600;padding:4px 0}
 
 <script>
 const CHECKLIST=["CTPS","ASOs (admissional e demissional)","Contrato de Trabalho","Acordo/compensação de horas","VT","Ficha de Registro","Ordem de Serviços","Fichas de EPI","Treinamentos/Certificados","Integrações","Transferências","Cartões de Ponto","Holerites","TRCT e comprovante","SEFIPs","Contratos"];
-const TIPOS={prazo:"Prazos",docs:"Solicitação de documentos",pasta:"Montagem de pasta",semaud:"Cadastrados sem audiência",cadastro:"Processos para cadastrar",ok:"Sem pendências"};
-const NEED_FATAL=["prazo","docs","pasta"];
+const TIPOS={prazo:"Prazo",docs:"Solicitar documentos e montar pasta",pasta:"Montagem de pasta",semaud:"Cadastrados sem audiência",cadastro:"Processos para cadastrar",ok:"Sem pendências"};
+const NEED_FATAL=["prazo","docs"];
 let docSub="sol";const openFalta=new Set();
 const STEPS=[["datajuri","Cadastro no Data Júri"],["contratos","Solicitado contratos"],["documentos","Solicitado documentos"],["pastaRT","Criada pasta de RT"],["pastaSub","Criada pasta de subsídios"],["pauta","Colocado na pauta de audiência"],["audiencia","Cadastrada audiência"]];
 
-let items=[], view=(()=>{try{const v=localStorage.getItem("rp_view");return ["painel","contato","prazo","docs","semaud","cadastro","ok","ponto"].includes(v)?v:"painel"}catch(e){return "painel"}})(), calMonth=null, selDay=null, statFilter=null, docFilter=[], search="";
+let items=[], view=(()=>{try{const v=localStorage.getItem("rp_view");return ["painel","prazo","docs","ponto"].includes(v)?v:"painel"}catch(e){return "painel"}})(), calMonth=null, selDay=null, statFilter=null, docFilter=[], search="";
 /* prazos iniciais: usados só na primeira abertura fora do Claude (GitHub) */
 const SEED=[
  {id:"kelvy-apolice",tipo:"prazo",processo:"0011785-59.2025.5.15.0027",reclamante:"Kelvy Alves Nunes",obs:"Acompanhar pagamento da apólice solicitada, com o fatal até 04/11.",assunto:"Apólice Seguro Garantia Judicial: Kelvy Alves Nunes - RT 0011785-59.2025.5.15.0027",prazo:"2026-11-03",fatal:"2026-11-04",concluido:null,criadoEm:"2026-11-03T12:00:00.000Z"},
@@ -294,63 +376,84 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 
 /* ---------- regras ---------- */
 function isDone(it){
+  if(it.excluido) return true;
   if(it.tipo==="ok") return true;
   if(it.tipo==="prazo") return !!it.concluido;
-  if(it.tipo==="pasta") return !!it.pastaFeita;
-  if(it.tipo==="docs"||it.tipo==="semaud") return !!it.enviado;
+  if(it.tipo==="docs") return !!it.pastaMontada;
+  if(it.tipo==="semaud") return !!it.enviado;
   return false;
 }
 /* etiqueta do tipo de prazo, para diferenciar vários prazos do mesmo reclamante */
-const CATS=[["Contestação",/contesta/i],["Embargos",/embargo/i],["Recurso",/recurso|contrarraz/i],["Réplica",/r[ée]plica/i],["Razões finais",/raz[õo]es finais/i],["Manifestação",/manifesta/i],["Audiência",/audi[êe]ncia/i],["Apólice",/ap[óo]lice/i],["GRU / pagamento",/\bgru\b|pagamento/i],["Cálculos",/c[áa]lculo/i],["Montar pasta",/montar pasta|montagem/i],["Documentos",/documento|\bdocs?\b/i],["Cadastro",/cadastr/i],["Relatório",/relat[óo]rio/i],["Acordo",/acordo/i]];
+const CATS=[["Conferência de audiências",/confer[êe]ncia das audi/i],["Publicações",/publica[çc]/i],["Contestação",/contesta/i],["Embargos",/embargo/i],["Recurso",/recurso|contrarraz/i],["Réplica",/r[ée]plica/i],["Razões finais",/raz[õo]es finais/i],["Manifestação",/manifesta/i],["Audiência",/audi[êe]ncia/i],["Apólice",/ap[óo]lice/i],["GRU / pagamento",/\bgru\b|pagamento/i],["Cálculos",/c[áa]lculo/i],["Montar pasta",/montar pasta|montagem/i],["Documentos",/documento|\bdocs?\b/i],["Cadastro",/cadastr/i],["Relatório",/relat[óo]rio/i],["Acordo",/acordo/i]];
 function category(it){
-  const fix={docs:"Documentos",pasta:"Montar pasta",cadastro:"Cadastro",semaud:"Sem audiência",ok:"Sem pendências"};
+  if(it.cat)return it.cat;
+  const fix={docs:"Documentos e pasta",cadastro:"Cadastro",semaud:"Sem audiência",ok:"Sem pendências"};
   if(fix[it.tipo])return fix[it.tipo];
   const txt=(it.obs||"")+" "+(it.assunto||"");const c=CATS.find(([,r])=>r.test(txt));return c?c[0]:"Prazo";
 }
 const isWorkday=s=>{const wd=new Date(s+"T12:00").getDay();return wd!==0&&wd!==6&&!holidayOf(s)};
 function prevBizDay(s){let d=addDays(s,-1);while(!isWorkday(d))d=addDays(d,-1);return d}
-/* preenchimento automático: data de solicitação = hoje; cobrar = 1 dia útil antes do fatal */
+function nextWorkday(s){let d=s;while(!isWorkday(d))d=addDays(d,1);return d}
+const nextBiz=s=>nextWorkday(addDays(s,1));
+const mainDate=it=>it.prazo||it.fatal||null;
+/* preenchimento automático: data de solicitação = hoje; sem prazo, o prazo fica no fatal */
 function applyDefaults(it){
-  if(!it.dataSolic&&it.tipo!=="ok")it.dataSolic=today();
-  if(it.fatal&&!it.prazo&&NEED_FATAL.includes(it.tipo)){const p=prevBizDay(it.fatal);it.prazo=p<today()?(it.fatal<today()?it.fatal:today()):p}
+  if(!it.dataSolic)it.dataSolic=today();
+  if(it.fatal&&!it.prazo)it.prazo=it.fatal;
   return it;
 }
 function validate(it){
-  if(NEED_FATAL.includes(it.tipo)&&!it.fatal)return "Coloque o prazo fatal para salvar.";
+  if(NEED_FATAL.includes(it.tipo)&&!it.fatal)return "Coloque o fatal (data limite) para salvar.";
+  if(it.prazo&&it.fatal&&it.prazo>it.fatal)return "O prazo não pode ficar depois do fatal (data limite).";
+  if(it.tipo==="docs"&&!it.audiencia)return "Coloque a data da audiência para salvar (é o limite para conseguir os documentos).";
   if(it.tipo==="docs"&&!(it.faltando||[]).length)return "Marque quais documentos estão faltando para salvar.";
   return "";
 }
+/* no calendário: o item fica no dia do PRAZO; no dia do FATAL aparece só um lembrete de data limite */
 function events(it){
-  const ev=[], nm=it.reclamante||it.obs||it.processo||"Sem nome", cat=category(it), lab=(cat==="Prazo"?"":cat+" · ")+nm;
-  if(it.fatal) ev.push({d:it.fatal,k:"fatal",t:"Fatal · "+lab});
-  else if(it.prazo) ev.push({d:it.prazo,k:"prazo",t:(it.tipo==="docs"?"Cobrar · ":"Prazo · ")+lab});
-  if(it.montarPasta&&it.montarPasta!==it.fatal) ev.push({d:it.montarPasta,k:"pasta",t:"Montar pasta · "+nm});
-  if(it.audiencia) ev.push({d:it.audiencia,k:"aud",t:"Audiência · "+nm});
-  if(it.tipo==="cadastro"&&!it.prazo&&!it.fatal&&it.criadoEm) ev.push({d:it.criadoEm.slice(0,10),k:"cad",t:"Cadastrar · "+nm});
-  if(it.tipo==="semaud"&&it.dataSolic&&!it.prazo&&!it.fatal) ev.push({d:it.dataSolic,k:"cad",t:"Solicitado · "+nm});
-  ev.forEach(e=>{e.it=it;e.done=isDone(it)});
+  const ev=[],nm=it.titulo||it.reclamante||it.obs||it.processo||"Sem nome",cat=category(it),lab=it.titulo?it.titulo:(cat==="Prazo"?"":cat+" · ")+nm,done=isDone(it),m=mainDate(it);
+  if(m){const noF=!!it.fatal&&m===it.fatal;ev.push({d:m,k:it.rec?"mensal":noF?"nofatal":"prazo",t:lab,noF})}
+  if(it.fatal&&m&&it.fatal!==m&&!done)ev.push({d:it.fatal,k:"fatal",t:"Limite · "+lab,sub:"prazo em "+brs(m)});
+  ev.forEach(e=>{e.it=it;e.done=done});
   return ev;
 }
 function urgency(it){
   if(isDone(it)) return {cls:"green",txt:"Concluído",lvl:0};
-  const t=today(), ds=[it.prazo,it.fatal,it.montarPasta].filter(Boolean).sort();
-  const lim=it.fatal||it.prazo||it.montarPasta;
-  if(lim && lim<t) return {cls:"red",txt:"Vencido",lvl:4};
+  const t=today(),m=mainDate(it);
+  if(it.fatal&&it.fatal<t) return {cls:"red",txt:"Vencido",lvl:4};
   if(it.fatal===t) return {cls:"red",txt:"Fatal hoje",lvl:3};
-  if(ds.includes(t)) return {cls:"amber",txt:"Hoje",lvl:2};
-  if(ds.some(d=>d>t&&d<=addDays(t,3))) return {cls:"blue",txt:"Atenção",lvl:1};
-  if(it.tipo==="cadastro") return {cls:"grey",txt:"A cadastrar",lvl:0};
+  if(m&&m<t) return {cls:"red",txt:"Atrasado",lvl:3};
+  if(it.tipo==="docs"&&it.enviado&&!it.pastaMontada) return {cls:"amber",txt:"Montar pasta",lvl:2};
+  if(m===t) return {cls:"amber",txt:"Hoje",lvl:2};
+  if([m,it.fatal].some(d=>d&&d>t&&d<=addDays(t,3))) return {cls:"blue",txt:"Atenção",lvl:1};
   return {cls:"grey",txt:"No prazo",lvl:0};
 }
 const STATS=[
-  ["vencido","Vencidos","var(--red)",it=>urgency(it).lvl===4],
-  ["fatal","Fatal hoje","var(--red)",it=>urgency(it).lvl===3],
-  ["hoje","Pendências hoje","var(--amber)",it=>urgency(it).lvl>=2],
+  ["vencido","Vencidos ou atrasados","var(--red)",it=>!isDone(it)&&(urgency(it).lvl===4||urgency(it).txt==="Atrasado")],
+  ["fatal","Fatais hoje","var(--red)",it=>!isDone(it)&&it.fatal===today()],
+  ["hoje","Prazos de hoje","var(--amber)",it=>urgency(it).lvl>=2],
   ["atencao","Atenção (3 dias)","var(--blue)",it=>urgency(it).lvl===1],
-  ["docs","Aguardando docs","var(--accent)",it=>(it.tipo==="docs"||it.tipo==="semaud")&&!isDone(it)],
-  ["cadastro","Para cadastrar","var(--muted)",it=>it.tipo==="cadastro"]
+  ["docs","Documentos a receber","var(--accent)",it=>it.tipo==="docs"&&!it.enviado&&!isDone(it)],
+  ["pastas","Pastas a montar","var(--green)",it=>it.tipo==="docs"&&!!it.enviado&&!it.pastaMontada]
 ];
-function sortItems(a,b){const fa=isDone(a)&&a.tipo!=="ok",fb=isDone(b)&&b.tipo!=="ok";if(fa!==fb)return fa?1:-1;const ua=urgency(a).lvl,ub=urgency(b).lvl;if(ua!==ub)return ub-ua;const da=a.fatal||a.prazo||a.montarPasta||"9",db=b.fatal||b.prazo||b.montarPasta||"9";return da<db?-1:da>db?1:0}
+function sortItems(a,b){const fa=isDone(a)&&a.tipo!=="ok",fb=isDone(b)&&b.tipo!=="ok";if(fa!==fb)return fa?1:-1;const ua=urgency(a).lvl,ub=urgency(b).lvl;if(ua!==ub)return ub-ua;const da=mainDate(a)||"9",db=mainDate(b)||"9";return da<db?-1:da>db?1:0}
+/* prazos automáticos de todo mês */
+const MESES=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const REC=[
+ {key:"docs",dia:24,cat:"Solicitar documentos",titulo:m=>`Solicitar os documentos para a defesa das audiências de ${m}`,
+  checklist:["Separar as audiências do próximo mês na planilha de pauta de audiências","Conferir se todas as audiências da pauta já tiveram documentos solicitados","Solicitar os documentos das audiências que ainda não tiveram"],
+  obs:"Verificar se todas as audiências que estão na pauta de audiências do próximo mês já tiveram documentos solicitados. As que ainda não tiveram: solicitar os documentos para a defesa."},
+ {key:"conf",dia:28,cat:"Conferência de audiências",titulo:m=>`Conferência das audiências de ${m}`,
+  checklist:["Todas as audiências da pauta estão na planilha de solicitação de documentos","Todas as audiências da pauta estão no Data Júri","Há prazo de defesa e documentos no Data Júri (verificar se a defesa já foi apresentada no processo)"],
+  obs:"1º passo: separar as audiências do próximo mês da planilha de pauta de audiências.\n2º passo: verificar em quais audiências já houve apresentação de defesa e em quais não houve; marcar e sinalizar.\n3º passo: nas audiências sem defesa apresentada, verificar se foi posto prazo no Data Júri e se estão na planilha de solicitação de documentos. Se não estiverem, solicitar os documentos com urgência.\n4º passo: verificar se todas as audiências da planilha estão também no Data Júri (todas)."}
+];
+let recDone=false,ALLIDS=new Set();
+function ensureRecorrentes(){
+  if(recDone||!itemsLoaded)return;recDone=true;const t=today();const [y,mo]=t.split("-").map(Number);
+  for(let k=0;k<2;k++){const d=new Date(y,mo-1+k,1);const ym=iso(d).slice(0,7);const prox=MESES[(d.getMonth()+1)%12];
+    REC.forEach(r=>{const id=`rec-${r.key}-${ym}`;if(ALLIDS.has(id))return;const date=nextWorkday(`${ym}-${pad(r.dia)}`);if(k===0&&date<t)return;
+      ALLIDS.add(id);saveItem({id,tipo:"prazo",rec:r.key,cat:r.cat,titulo:r.titulo(prox),obs:r.obs,checklist:r.checklist.map(x=>({t:x,ok:null})),dataSolic:t,prazo:date,fatal:date,concluido:null,criadoEm:new Date().toISOString()})})}
+}
 const normProc=s=>String(s||"").replace(/\D/g,"");
 const normName=s=>String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/\s+/g," ").trim();
 function findDups(p){
@@ -367,7 +470,7 @@ async function boot(){
   let db=null;
   try{db=window.claude?.use?await window.claude.use("db"):null}catch(e){db=null}
   if(!db&&!window.claude){aiMode.textContent="Leitura automática ativa";await startCloud();return}
-  if(!db){localMode=true;try{const raw=localStorage.getItem("rp_items");items=raw===null?SEED.map(x=>({...x})):JSON.parse(raw);BASE=JSON.parse(localStorage.getItem("rp_base")||"[]");if(raw===null)persistLocal();dias=JSON.parse(localStorage.getItem("rp_dias")||"{}")}catch(e){items=SEED.map(x=>({...x}))}
+  if(!db){localMode=true;try{const raw=localStorage.getItem("rp_items");setRaw(raw===null?SEED.map(x=>({...x})):JSON.parse(raw));BASE=JSON.parse(localStorage.getItem("rp_base")||"[]");if(raw===null)persistLocal();dias=JSON.parse(localStorage.getItem("rp_dias")||"{}")}catch(e){items=SEED.map(x=>({...x}))}
     itemsLoaded=diasLoaded=true;setStore("warn","Modo local: salvo só neste navegador");render();}
   else{
     col=db.collection("itens");diasCol=db.collection("dias");
@@ -395,7 +498,7 @@ async function cloudWrite(action,payload){
   catch(e){pendingWrites--;setStore("warn","Não salvou. Confira a internet");toast(e.erro==="senha_incorreta"?"Sua senha mudou em outro computador. Entre de novo.":"Não consegui salvar na nuvem. Tente de novo.")}
 }
 function refreshCloud(){
-  const a=document.activeElement;if(!cloudMode||!PASS||document.hidden||pendingWrites||modalRoot.innerHTML||(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&main.contains(a)))return;
+  const a=document.activeElement;if(!cloudMode||!PASS||document.hidden||pendingWrites||modalRoot.innerHTML||(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)))return;
   api("get").then(j=>{if(!pendingWrites)applyData(j.dados)}).catch(()=>{});
 }
 const ERROS={senha_incorreta:"Senha incorreta.",senha_curta:"A senha precisa de pelo menos 4 caracteres.",rede:"Não consegui falar com o servidor. Confira a internet e o link do Apps Script.",resposta:"O link não respondeu como esperado. Confira se é o link do App da Web (termina em /exec)."};
@@ -451,11 +554,12 @@ async function saveDia(id,patch){
   if(localMode){try{localStorage.setItem("rp_dias",JSON.stringify(dias))}catch(e){}render();return}
   render();try{await diasCol.doc(id).set(cur)}catch(e){toast("Não consegui salvar o ponto")}
 }
-const completedOn=it=>it.concluido||it.enviado||it.okEm||null;
+const completedOn=it=>it.concluido||it.pastaMontada||it.okEm||null;
+const ROT=[["manha","Enviar as tarefas do dia no Teams","Rotina diária · manhã","Enviado"],["pub","Fazer as publicações do dia","Rotina diária · a partir das 11h20","Feito"],["fim","Enviar o relatório do fim do dia no Teams","Rotina diária · o que foi feito, o que não foi e por quê","Enviado e registrar saída"]];
 function dayProgress(){
-  const t=today();const due=i=>[i.prazo,i.fatal,i.montarPasta].some(d=>d&&d<=t);
-  const L=items.filter(i=>(!isDone(i)&&urgency(i).lvl>=2)||(isDone(i)&&completedOn(i)===t&&due(i)));
-  const dia=dias[t]||{};const wk=isWorkday(t);const total=L.length+(wk?2:0);const done=L.filter(isDone).length+(wk?(dia.manha?1:0)+(dia.fim?1:0):0);
+  const t=today();const due=i=>[mainDate(i),i.fatal].some(d=>d&&d<=t);
+  const L=items.filter(i=>(!isDone(i)&&urgency(i).lvl>=2)||(isDone(i)&&!i.excluido&&completedOn(i)===t&&due(i)));
+  const dia=dias[t]||{};const wk=isWorkday(t);const total=L.length+(wk?ROT.length:0);const done=L.filter(isDone).length+(wk?ROT.filter(r=>dia[r[0]]).length:0);
   if(!total)return {L,dia,total,done,pct:100};
   return {L,dia,total,done,pct:Math.round(done/total*100)};
 }
@@ -473,23 +577,29 @@ function celebrate(){
   let f=0;(function tick(){x.clearRect(0,0,W,H);P.forEach(p=>{p.vy+=.9;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});
     if(++f<170)requestAnimationFrame(tick);else c.remove()})();
 }
-function progCard(){
-  const {L,dia,total,done,pct}=dayProgress();
-  return `<section class="prog panel ${pct===100?"full":""}"><div class="prog-top"><div><h3>${pct===100?"Sem pendências hoje!":"Progresso de hoje"}</h3><p>${done} de ${total} tarefas concluídas${pct<100?` · faltam ${total-done}`:""}</p></div><b class="pct">${pct}%</b></div>
-   <div class="bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${pct}%"></span></div>
-   <div class="ponto"><span>Ponto de hoje</span><label for="entrada">Entrada</label><input type="time" id="entrada" value="${esc(dia.entrada||"")}"><span>Saída <b>${dia.saida||"marca ao enviar o relatório do fim do dia"}</b></span><button class="btn small ghost" data-v="ponto">Ver registros</button></div></section>`;
+function feriadoCard(){
+  const t=today();let d=addDays(t,1),n=1;while(!holidayOf(d)&&n<400){d=addDays(d,1);n++}
+  if(!holidayOf(d))return "";
+  const wd=new Date(d+"T12:00").toLocaleDateString("pt-BR",{weekday:"long"});
+  const hoje=holidayOf(t)?`<span class="fer-hoje">Hoje é feriado: ${esc(holidayOf(t))}</span>`:"";
+  return `<section class="fer">${hoje}<span class="fer-n">${n===1?"Falta":"Faltam"} <b>${n}</b> ${n===1?"dia":"dias"} para o próximo feriado</span><span class="fer-nome">${esc(holidayOf(d))}</span><span class="muted">${br(d)} · ${wd}</span></section>`;
 }
-/* rotina diária do Teams: pendência de todo dia útil (não entra em fim de semana nem feriado) */
-function routinePending(s=today()){if(!isWorkday(s))return 0;const d=dias[s]||{};return (d.manha?0:1)+(d.fim?0:1)}
+function progCard(){
+  const {dia,total,done,pct}=dayProgress();
+  return `<section class="sprog ${pct===100?"full":""}"><div class="vbar" role="progressbar" aria-label="Progresso de hoje" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><span style="height:${pct}%;--w:${pct}%"></span></div>
+   <div class="sprog-t"><span class="sprog-l">${pct===100?"Sem pendências hoje!":"Progresso de hoje"}</span><b class="pct">${pct}%</b><span class="muted">${done} de ${total} concluídas</span>
+   <div class="sponto"><label for="entrada">Entrada</label><input type="time" id="entrada" value="${esc(dia.entrada||"")}"><span>Saída <b>${dia.saida||"—"}</b></span><button class="btn small ghost" data-v="ponto">Ver registros</button></div></div></section>`;
+}
+/* rotina diária: pendência de todo dia útil (não entra em fim de semana nem feriado) */
+function routinePending(s=today()){if(!isWorkday(s))return 0;const d=dias[s]||{};return ROT.filter(r=>!d[r[0]]).length}
 function routineCard(k){
-  const t=today(),dia=dias[t]||{},on=!!dia[k];
-  const info=k==="manha"?{t:"Enviar as tarefas do dia no Teams",s:"Rotina diária · manhã",b:"Enviado"}:{t:"Enviar o relatório do fim do dia no Teams",s:"Rotina diária · o que foi feito, o que não foi e por quê",b:"Enviado e registrar saída"};
-  return `<article class="card ${on?"isdone":""}"><div class="card-top"><div><span class="tag">Rotina</span><div class="who">${info.t}</div><div class="proc">${info.s}</div></div><span class="pill ${on?"green":"amber"}">${on?"Concluído":"Hoje"}</span></div>
-   <div class="actions"><button class="check ${on?"on":""}" data-rot="${k}"><span class="box">${on?"✓":""}</span>${info.b}${k==="fim"&&on&&dia.saida?` <small>saída ${dia.saida}</small>`:""}</button></div></article>`;
+  const t=today(),dia=dias[t]||{},on=!!dia[k],r=ROT.find(x=>x[0]===k);
+  return `<article class="card ${on?"isdone":""}"><div class="card-top"><div><span class="tag">Rotina</span><div class="who">${r[1]}</div><div class="proc">${r[2]}</div></div><span class="pill ${on?"green":"amber"}">${on?"Concluído":"Hoje"}</span></div>
+   <div class="actions"><button class="check ${on?"on":""}" data-rot="${k}"><span class="box">${on?"✓":""}</span>${r[3]}${k==="fim"&&on&&dia.saida?` <small>saída ${dia.saida}</small>`:""}</button></div></article>`;
 }
 function routineHTML(which){
   const t=today();if(!isWorkday(t))return "";const dia=dias[t]||{};
-  return ["manha","fim"].filter(k=>which==="pend"?!dia[k]:!!dia[k]).map(routineCard).join("");
+  return ROT.map(r=>r[0]).filter(k=>which==="pend"?!dia[k]:!!dia[k]).map(routineCard).join("");
 }
 function renderPonto(){
   const ks=Object.keys(dias).sort().reverse();
@@ -498,6 +608,7 @@ function renderPonto(){
     return `<tr><td><b>${br(k)}</b> <span class="muted">${new Date(k+"T12:00").toLocaleDateString("pt-BR",{weekday:"short"})}</span>${hol?` <span class="holn">${esc(hol)}</span>`:""}</td><td><input type="time" data-pd="${k}" data-pk="entrada" value="${esc(d.entrada||"")}" aria-label="Entrada ${br(k)}"></td><td><input type="time" data-pd="${k}" data-pk="saida" value="${esc(d.saida||"")}" aria-label="Saída ${br(k)}"></td><td>${d.manha?`<span class="pill green">enviado</span>`:`<span class="pill red">não enviado</span>`}</td><td>${d.fim?`<span class="pill green">enviado ${d.fim}</span>`:`<span class="pill red">não enviado</span>`}</td></tr>`}).join("")}</tbody></table></div>`:`<div class="empty" style="margin:14px">Nenhum registro ainda. Coloque sua entrada no Painel e marque o envio do fim do dia.</div>`}</div>`;
 }
 async function removeItem(id){
+  if(id.startsWith("rec-")){const it=items.find(i=>i.id===id);if(it){saveItem({...it,excluido:true});items=items.filter(i=>i.id!==id);render()}return}
   if(cloudMode){items=items.filter(i=>i.id!==id);render();cloudWrite("delete",{id});return}
   if(localMode){items=items.filter(i=>i.id!==id);persistLocal();render();return}
   try{await col.doc(id).delete()}catch(e){toast("Não consegui excluir")}
@@ -527,7 +638,8 @@ function copy(txt,btn){navigator.clipboard?.writeText(txt).then(()=>toast("Assun
 
 /* ---------- Contato Diário: confere os processos trabalhistas do e-mail com a base de cadastrados ---------- */
 let BASE=[], conf=null, baseQ="", confBusy=false;
-function setRaw(arr){const b=arr.find(x=>x.id==="_base");if(b)BASE=b.lista||[];items=arr.filter(x=>x.id!=="_base")}
+function normItem(x){if(x.tipo==="pasta")return {...x,tipo:"docs",pastaMontada:x.pastaFeita||null,enviado:x.enviado||x.recebidoEm||null};return x}
+function setRaw(arr){const b=arr.find(x=>x.id==="_base");if(b)BASE=b.lista||[];ALLIDS=new Set(arr.map(x=>x.id));items=arr.filter(x=>x.id!=="_base"&&!x.excluido&&!["cadastro","semaud","ok"].includes(x.tipo)).map(normItem)}
 let _bi=null,_bref=null;
 function baseIndex(){if(_bref!==BASE){_bi=new Map(BASE.map(r=>[normProc(r.p),r]));_bref=BASE}return _bi}
 async function saveBase(){
@@ -633,154 +745,192 @@ function renderContato(){
 }
 
 /* ---------- render ---------- */
-const NAV=[["painel","Painel e calendário"],["contato","Contato Diário"],["prazo",TIPOS.prazo],["docs","Documentos e pastas"],["semaud",TIPOS.semaud],["cadastro",TIPOS.cadastro],["ok",TIPOS.ok],["ponto","Registro de ponto"]];
+const NAV=[["painel","Painel e calendário"],["prazo","Prazos"],["docs","Documentos e pastas"],["ponto","Registro de ponto"]];
 function render(){
-  tabs.innerHTML=NAV.map(([k,l])=>{const n=k==="painel"?dayProgress().pct+"%":k==="ponto"||k==="contato"?null:k==="docs"?items.filter(i=>(i.tipo==="docs"||i.tipo==="pasta")&&!isDone(i)).length:items.filter(i=>i.tipo===k&&(k==="ok"||!isDone(i))).length;
+  ensureRecorrentes();
+  tabs.innerHTML=NAV.map(([k,l])=>{const n=k==="painel"?dayProgress().pct+"%":k==="ponto"?null:items.filter(i=>i.tipo===k&&!isDone(i)).length;
     return `<button class="tab" data-v="${k}" aria-current="${view===k}"><span>${l}</span>${n===null?"":`<span class="n">${n}</span>`}</button>`}).join("");
-  main.innerHTML=view==="painel"?renderPainel():view==="ponto"?renderPonto():view==="contato"?renderContato():view==="docs"?renderDocs():renderLista(view);
+  main.innerHTML=view==="painel"?renderPainel():view==="ponto"?renderPonto():view==="docs"?renderDocs():renderLista("prazo");
+  sideProg.innerHTML=progCard()+feriadoCard();
   renderDrawer();checkCelebrate();
 }
-function statsBar(){
-  return `<div class="stats">${STATS.map(([k,l,c,f])=>{const L=items.filter(f);const rp=k==="hoje"?routinePending():0;const names=[...(rp?["Teams"]:[]),...new Set(L.map(i=>(i.reclamante||"").split(" ")[0]).filter(Boolean))].join(", ");const n=L.length+rp;
-    return `<button class="stat ${n?"":"zero"}" style="--c:${c}" data-stat="${k}" aria-pressed="${drawer&&drawer.stat===k}"><b>${pad(n)}</b><span>${l}</span><small>${n?esc(names):"nada pendente"}</small></button>`}).join("")}</div>`;
+const nomeCurto=i=>i.titulo||i.reclamante||i.obs||i.processo||"Sem nome";
+/* saudação do dia + resumo que dá para ver passando o mouse */
+function hero(){
+  const now=new Date(),h=now.getHours(),wd=now.getDay(),t=today();
+  const dias7=["domingo","segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado"];
+  const saud=h<12?"Bom dia":h<18?"Boa tarde":"Boa noite";
+  const frases=["Que bom ter você de volta.","Vamos com calma, uma coisa de cada vez.","Você dá conta. Começa pelo que vence primeiro.","Mais um dia organizado é mais um dia leve.","Respira fundo: está tudo aqui na sua frente."];
+  const especial={1:`Boa ${dias7[1]}, Letícia!`,5:`Boa ${dias7[5]}, Letícia! Falta pouco para o fim de semana.`};
+  const titulo=especial[wd]||`${saud}, Letícia!`;
+  const frase=holidayOf(t)?`Hoje é feriado (${holidayOf(t)}). Se estiver trabalhando, vai com calma.`:frases[(now.getDate()+wd)%frases.length];
+  const rp=routinePending();
+  const chips=STATS.map(([k,l,c,f])=>{const L=items.filter(f).sort(sortItems);const n=L.length+(k==="hoje"?rp:0);
+    const list=(k==="hoje"&&rp?ROT.filter(r=>!(dias[t]||{})[r[0]]).map(r=>`<li><span class="tag">Rotina</span> ${r[1]}</li>`).join(""):"")+L.slice(0,8).map(i=>`<li><span class="tag">${esc(category(i))}</span> ${esc(nomeCurto(i))}${i.fatal?` <span class="muted">· limite ${brs(i.fatal)}</span>`:""}</li>`).join("")+(L.length>8?`<li class="muted">+${L.length-8} outros</li>`:"");
+    return `<button class="hc ${n?"":"zero"}" style="--c:${c}" data-stat="${k}"><b>${n}</b> ${l}${n?`<span class="pop" role="tooltip"><ul>${list}</ul><span class="muted">Clique para abrir</span></span>`:""}</button>`}).join("");
+  const carga=items.filter(i=>urgency(i).lvl>=2).length+items.filter(i=>!isDone(i)&&i.fatal===t).length+rp*.5;
+  const nivel=carga<=3?["Tranquilo","Pouca coisa para fazer hoje.",1,"var(--green)"]:carga<=8?["Médio","Um dia normal, com algumas entregas.",2,"var(--amber)"]:["Cheio","Dia puxado: priorize os fatais.",3,"var(--red)"];
+  return `<section class="hero panel"><div class="hero-top"><div style="min-width:0"><h2>${titulo}</h2><p>${frase} Estes são os seus prazos de hoje, ${now.toLocaleDateString("pt-BR",{day:"2-digit",month:"long"})}:</p></div>
+   <div class="carga" title="${nivel[1]}"><span class="muted">Seu dia hoje</span><b style="color:${nivel[3]}">${nivel[0]}</b><span class="seg">${[1,2,3].map(x=>`<i style="background:${x<=nivel[2]?nivel[3]:"var(--line)"}"></i>`).join("")}</span></div></div>
+   <div class="hchips">${chips}</div></section>`;
 }
-const EVC={fatal:"var(--red)",prazo:"var(--amber)",pasta:"var(--blue)",aud:"var(--green)",cad:"var(--muted)"};
 let drawer=null;
 function renderDrawer(){
   if(!drawer){dayRoot.innerHTML="";return}
-  const t=today();let title,sub="",groups=[];
+  const t=today();let title,sub="",groups=[];const H=its=>[...new Set(its)].sort(sortItems).map(card).join("");
   if(drawer.day){const s=drawer.day;title=new Date(s+"T12:00").toLocaleDateString("pt-BR",{weekday:"long",day:"2-digit",month:"long"});
-    const ev=items.flatMap(events).filter(e=>e.d===s);
-    const G=[["fatal","Prazo fatal"],["prazo","Prazos e cobranças"],["pasta","Montar pasta"],["aud","Audiências"],["cad","Cadastros e solicitações"]];
-    const used=new Set();const H=its=>its.sort(sortItems).map(card).join("");
-    G.forEach(([k,l])=>{const its=[...new Set(ev.filter(e=>e.k===k&&!e.done).map(e=>e.it))].filter(i=>!used.has(i));its.forEach(i=>used.add(i));if(its.length)groups.push([l,H(its),its.length])});
-    const cob=items.filter(i=>i.prazo===s&&i.fatal&&i.fatal!==s&&!isDone(i)&&!used.has(i));if(cob.length)groups.push(["Cobrar neste dia (fatal depois)",H(cob),cob.length]);
-    if(s===t){const late=items.filter(i=>urgency(i).lvl===4&&!ev.some(e=>e.it===i)&&!cob.includes(i));if(late.length)groups.unshift(["Vencidos (de dias anteriores)",H(late),late.length]);
-      const rp=routineHTML("pend");if(rp)groups.unshift(["Rotina do dia",rp,routinePending()]);}
-    const feitos=[...new Set(ev.filter(e=>e.done).map(e=>e.it))];const rd=s===t?routineHTML("done"):"";const nrd=s===t&&isWorkday(t)?2-routinePending():0;
+    const ev=items.flatMap(events).filter(e=>e.d===s);const used=new Set();
+    const pick=(ks)=>ev.filter(e=>ks.includes(e.k)&&!e.done).map(e=>e.it).filter(i=>!used.has(i)&&used.add(i));
+    if(s===t){const rp=routineHTML("pend");if(rp)groups.push(["Rotina do dia",rp,routinePending()]);
+      const late=items.filter(i=>!isDone(i)&&(urgency(i).lvl===4||urgency(i).txt==="Atrasado")&&!ev.some(e=>e.it===i));late.forEach(i=>used.add(i));if(late.length)groups.push(["Vencidos ou atrasados",H(late),late.length]);}
+    const pz=pick(["nofatal","prazo","mensal"]);if(pz.length)groups.push(["Prazos do dia",H(pz),pz.length]);
+    const lim=pick(["fatal"]);if(lim.length)groups.push(["Data limite (fatal) neste dia: o prazo está marcado em outra data",H(lim),lim.length]);
+    const au=pick(["aud"]);if(au.length)groups.push(["Audiências",H(au),au.length]);
+    const feitos=[...new Set(ev.filter(e=>e.done&&!e.it.excluido).map(e=>e.it))];const rd=s===t?routineHTML("done"):"";const nrd=s===t&&isWorkday(t)?ROT.length-routinePending():0;
     const nOpen=groups.reduce((a,g)=>a+g[2],0),nDone=feitos.length+nrd;
     if(nDone)groups.push([`Concluídos (${nDone})`,rd+H(feitos),nDone]);
     sub=nOpen||nDone?`${nOpen} ${nOpen===1?"pendente":"pendentes"} · ${nDone} ${nDone===1?"concluído":"concluídos"}`:"Nenhum prazo ou tarefa neste dia.";
     const hol=holidayOf(s);if(hol)sub=`<span class="holn" style="font-size:13px">Feriado: ${esc(hol)}</span><br>`+sub;}
   else{const st=STATS.find(x=>x[0]===drawer.stat);title=st[1];const L=items.filter(st[3]).sort(sortItems);const rp=drawer.stat==="hoje"?routineHTML("pend"):"";
     groups=L.length||rp?[["",rp+L.map(card).join(""),0]]:[];const n=L.length+(drawer.stat==="hoje"?routinePending():0);sub=n?`${n} ${n>1?"itens":"item"}`:"Nada aqui.";}
-  dayRoot.innerHTML=`<div class="drawer-bg" id="dbg"><div class="drawer" role="dialog" aria-label="${esc(title)}">
-   <div class="card-top"><div><h3>${esc(title)}</h3><p class="muted" style="margin:2px 0 0">${sub}</p></div><button class="btn small" data-dclose="1">Fechar</button></div>
-   ${drawer.day?`<div class="actions"><button class="btn small primary" data-newday="${drawer.day}">+ Tarefa neste dia</button></div>`:""}
-   ${groups.map(([l,html])=>`${l?`<div class="grp">${esc(l)}</div>`:""}<div class="list">${html}</div>`).join("")}
+  dayRoot.innerHTML=`<div class="drawer-bg" id="dbg"><div class="drawer panel" role="dialog" aria-label="${esc(title)}">
+   <div class="drawer-h"><div><h3>${esc(title)}</h3><p class="muted" style="margin:2px 0 0">${sub}</p></div><div class="actions">${drawer.day?`<button class="btn small primary" data-newday="${drawer.day}">+ Tarefa neste dia</button>`:""}<button class="btn small" data-dclose="1">Fechar</button></div></div>
+   <div class="drawer-b">${groups.map(([l,html])=>`${l?`<div class="grp">${esc(l)}</div>`:""}<div class="list">${html}</div>`).join("")||`<div class="empty">Nada por aqui.</div>`}</div>
   </div></div>`;
   dbg.onclick=e=>{if(e.target.id==="dbg"){drawer=null;render()}};
 }
-function renderPainel(){
-  const t=today();if(!calMonth)calMonth=t.slice(0,7);if(!selDay)selDay=t;
-  const [y,m]=calMonth.split("-").map(Number);const first=new Date(y,m-1,1);const start=new Date(first);start.setDate(1-first.getDay());
-  const allEv=items.flatMap(events);
-  let cells="";
-  for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);const s=iso(d);const ev=allEv.filter(e=>e.d===s).sort((a,b)=>a.done-b.done);
-    const hol=holidayOf(s);
-    cells+=`<button class="day ${s.slice(0,7)!==calMonth?"out":""} ${s===t?"today":""} ${s===selDay?"sel":""} ${hol?"hol":""}" data-day="${s}"><span style="display:flex;align-items:center"><span class="dn">${d.getDate()}</span>${ev.length?`<span class="cnt">${ev.length}</span>`:""}</span>${hol?`<span class="holn">${esc(hol)}</span>`:""}${ev.slice(0,3).map(e=>`<span class="ev ${e.k} ${e.done?"done":""}">${esc(e.t)}</span>`).join("")}${ev.length>3?`<span class="more">+${ev.length-3}</span>`:""}</button>`}
-  const mName=first.toLocaleDateString("pt-BR",{month:"long",year:"numeric"});
-  const hojeL=items.filter(i=>urgency(i).lvl>=2).sort(sortItems);const rpN=routinePending();
-  const hoje={length:hojeL.length+rpN};
-  const side=`<h4>Para hoje</h4><p class="muted" style="margin:-6px 0 0;font-size:12px">Rotina do Teams, vencidos, fatais e cobranças do dia</p>${hoje.length?routineHTML("pend")+hojeL.map(card).join(""):`<div class="empty">Tudo em dia hoje.</div>`}${routineHTML("done")}`;
-  let week="";for(let i=0;i<7;i++){const s=addDays(t,i);const ev=allEv.filter(e=>e.d===s&&!e.done);const dd=new Date(s+"T12:00");
-    const hol=holidayOf(s);
-    week+=`<button class="wd ${i===0?"today":""} ${hol?"wdhol":""}" data-day="${s}"><span class="wl">${i===0?"Hoje":i===1?"Amanhã":dd.toLocaleDateString("pt-BR",{weekday:"short"}).replace(".","")}</span><span class="wn">${pad(dd.getDate())}</span>${hol?`<span class="holn">${esc(hol)}</span>`:""}<span class="dots">${ev.map(e=>`<i style="background:${EVC[e.k]}" title="${esc(e.t)}"></i>`).join("")||`<span class="muted" style="font-size:11px">livre</span>`}</span></button>`}
-  const h=new Date().getHours();const saud=h<12?"Bom dia":h<18?"Boa tarde":"Boa noite";
-  return `<div class="head"><div><h2>${saud}, Le</h2><p>${new Date().toLocaleDateString("pt-BR",{weekday:"long",day:"2-digit",month:"long",year:"numeric"})} · ${hoje.length?`${hoje.length} ${hoje.length>1?"coisas pedem":"coisa pede"} atenção hoje`:"nada urgente hoje"}</p></div><button class="btn primary" data-new="prazo">+ Novo prazo</button></div>
-  ${progCard()}
-  ${statsBar()}
-  <div class="week">${week}</div>
-  <div class="cal-wrap"><div class="panel"><div class="cal-top"><h3>${mName}</h3><div class="actions"><button class="btn small" data-cal="-1" aria-label="Mês anterior">‹</button><button class="btn small" data-cal="0">Hoje</button><button class="btn small" data-cal="1" aria-label="Próximo mês">›</button></div></div>
-  <div class="cal-scroll"><div class="cal">${["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"].map(d=>`<div class="dow">${d}</div>`).join("")}${cells}</div></div>
-  <div class="legend"><span><i style="background:var(--red)"></i>Fatal</span><span><i style="background:var(--amber)"></i>Prazo sem fatal</span><span><i style="background:var(--blue)"></i>Montar pasta</span><span><i style="background:var(--green)"></i>Audiência</span><span><i style="background:var(--line)"></i>Cadastro / solicitação</span></div></div>
-  <div class="panel daylist">${side}</div></div>`;
+let weekOff=0;
+const KLAB={prazo:"Prazo",nofatal:"Prazo no fatal",fatal:"Limite",mensal:"Mensal",aud:"Audiência"};
+function chipHTML(e,full){
+  const sub=e.k==="fatal"?`prazo em ${brs(mainDate(e.it))}`:e.k==="nofatal"?"prazo posto no fatal":"";
+  return `<span class="wchip k-${e.k} ${e.done?"done":""}"><span class="wk-t">${esc(KLAB[e.k]||"")}${sub?" · "+sub:""}</span>${esc(e.t)}</span>`;
 }
-function miniCard(it){const u=urgency(it);
-  return `<div class="card" style="padding:9px 11px;gap:4px"><div class="card-top"><span class="who" style="font-size:13.5px">${esc(it.reclamante||"—")}</span><span class="pill ${u.cls}">${u.txt}</span></div><span class="proc">${esc(it.processo)}</span><span class="muted" style="font-size:12px">${TIPOS[it.tipo]}${it.quemCobrar?" · cobrar "+esc(it.quemCobrar):""}</span><div class="actions"><button class="btn small" data-goto="${it.tipo}" data-q="${esc(it.processo)}">Abrir</button></div></div>`}
+function renderPainel(){
+  const t=today();if(!calMonth)calMonth=t.slice(0,7);
+  const allEv=items.flatMap(events).filter(e=>!e.it.excluido);
+  const evOn=s=>allEv.filter(e=>e.d===s).sort((a,b)=>a.done-b.done||(a.k==="fatal")-(b.k==="fatal"));
+  /* semana */
+  const d0=new Date(t+"T12:00");const mon=addDays(t,-((d0.getDay()+6)%7)+weekOff*7);
+  let wk="";for(let i=0;i<7;i++){const s=addDays(mon,i),dd=new Date(s+"T12:00"),ev=evOn(s),hol=holidayOf(s),isRot=s===t&&routinePending();
+    wk+=`<button class="wcol ${s===t?"today":""} ${hol?"wdhol":""} ${i>4?"wend":""}" data-day="${s}"><span class="wl">${dd.toLocaleDateString("pt-BR",{weekday:"short"}).replace(".","")} <b>${pad(dd.getDate())}/${pad(dd.getMonth()+1)}</b></span>${hol?`<span class="holn">${esc(hol)}</span>`:""}
+     ${isRot?`<span class="wchip k-rot"><span class="wk-t">Rotina</span>${routinePending()} tarefa${routinePending()>1?"s":""} do Teams/publicações</span>`:""}
+     ${ev.length?ev.map(e=>chipHTML(e)).join(""):isRot?"":`<span class="muted" style="font-size:12px">livre</span>`}</button>`}
+  const semLabel=`${brs(mon)} a ${brs(addDays(mon,6))}`;
+  /* mês */
+  const [y,m]=calMonth.split("-").map(Number);const first=new Date(y,m-1,1);const start=new Date(first);start.setDate(1-((first.getDay()+6)%7));
+  let cells="";
+  for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);const s=iso(d);const ev=evOn(s);const hol=holidayOf(s);
+    const open=ev.filter(e=>!e.done),cnt=k=>open.filter(e=>k.includes(e.k)).length,nd=ev.filter(e=>e.done).length;
+    const pills=[[cnt(["prazo"]),"prazo","prazo","prazos"],[cnt(["nofatal"]),"nofatal","no fatal","no fatal"],[cnt(["fatal"]),"fatal","limite","limites"],[cnt(["mensal"]),"mensal","mensal","mensais"],[cnt(["aud"]),"aud","audiência","audiências"]].filter(p=>p[0]).map(p=>`<span class="mc k-${p[1]}">${p[0]} ${p[0]>1?p[3]:p[2]}</span>`).join("");
+    cells+=`<button class="day ${s.slice(0,7)!==calMonth?"out":""} ${s===t?"today":""} ${hol?"hol":""}" data-day="${s}" title="${esc(ev.map(e=>e.t).join("\n"))}"><span class="dn">${d.getDate()}</span>${hol?`<span class="holn">${esc(hol)}</span>`:""}${pills}${nd?`<span class="mc done">✓ ${nd}</span>`:""}</button>`}
+  const mName=first.toLocaleDateString("pt-BR",{month:"long",year:"numeric"});
+  const hojeL=items.filter(i=>urgency(i).lvl>=2).sort(sortItems);const nH=hojeL.length+routinePending();
+  const side=`<h4>Para hoje</h4><p class="muted" style="margin:-6px 0 0;font-size:12px">Rotina, vencidos, fatais e prazos do dia</p>${nH?routineHTML("pend")+hojeL.map(card).join(""):`<div class="empty">Tudo em dia hoje.</div>`}${routineHTML("done")}`;
+  const legend=`<div class="legend"><span><i class="lg k-prazo"></i>Prazo (dia de fazer)</span><span><i class="lg k-nofatal"></i>Prazo posto no fatal</span><span><i class="lg k-fatal"></i>Limite (fatal) de um prazo marcado antes</span><span><i class="lg k-mensal"></i>Prazo mensal</span></div>`;
+  return `<div class="head"><div></div><button class="btn primary" data-new="prazo">+ Novo prazo</button></div>
+  ${hero()}
+  <section class="panel wk-panel"><div class="cal-top"><h3>Semana · ${semLabel}</h3><div class="actions"><button class="btn small" data-wk="-1" aria-label="Semana anterior">‹</button><button class="btn small" data-wk="0">Esta semana</button><button class="btn small" data-wk="1" aria-label="Próxima semana">›</button></div></div>
+   <div class="wk">${wk}</div>${legend}</section>
+  <div class="cal-wrap"><div class="panel"><div class="cal-top"><h3>${mName}</h3><div class="actions"><button class="btn small" data-cal="-1" aria-label="Mês anterior">‹</button><button class="btn small" data-cal="0">Hoje</button><button class="btn small" data-cal="1" aria-label="Próximo mês">›</button></div></div>
+  <div class="cal-scroll"><div class="cal">${["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"].map(d=>`<div class="dow">${d}</div>`).join("")}${cells}</div></div></div>
+  <div class="panel daylist">${side}</div></div>
+`;
+}
 function renderLista(tipo){
-  const desc={prazo:"Prazos avulsos: apólices, GRUs, montagens urgentes, avisos.",docs:"Documentos que você pediu, com prazo fatal e o que falta na pasta.",semaud:"Processos novos já cadastrados, sem audiência marcada, aguardando documentos.",cadastro:"Cada check grava a data do clique. Completo, o processo muda de fila sozinho.",ok:"Processos com audiência cadastrada e na pauta."}[tipo];
   let L=items.filter(i=>i.tipo===tipo);
-  const q=normName(search);if(q)L=L.filter(i=>normName(i.reclamante+" "+i.processo+" "+(i.assunto||"")+" "+(i.quemCobrar||"")).includes(q)||normProc(i.processo).includes(normProc(search)||"#"));
-  if(tipo==="docs"&&docFilter.length)L=L.filter(i=>docFilter.every(d=>(i.faltando||[]).includes(d)));
-  const open=L.filter(i=>!isDone(i)||tipo==="ok").sort(sortItems), done=tipo==="ok"?[]:L.filter(isDone);
-  const filt=tipo==="docs"?`<div class="panel filters"><label>Filtrar por documento faltante</label><div class="chips">${CHECKLIST.map(d=>`<button class="chip f ${docFilter.includes(d)?"on":""}" data-df="${esc(d)}">${esc(d)}</button>`).join("")}</div></div>`:"";
-  return `<div class="head"><div><h2>${TIPOS[tipo]}</h2><p>${desc}</p></div>${tipo!=="ok"?`<button class="btn primary" data-new="${tipo}">+ Adicionar</button>`:""}</div>
-  <input class="search" id="search" placeholder="Buscar por reclamante, processo, assunto ou pessoa" value="${esc(search)}">
-  ${filt}
-  <div class="list">${open.length?open.map(card).join(""):`<div class="empty">${search||docFilter.length?"Nenhum resultado para esse filtro.":"Nada por aqui ainda. Use o Assistente ou “+ Adicionar”."}</div>`}</div>
-  ${done.length?`<details data-fd="done-${tipo}" ${openFalta.has("done-"+tipo)?"open":""}><summary>${tipo==="prazo"?"Concluídos":"Enviados"} (${done.length})</summary><div class="list" style="margin-top:8px">${done.sort(sortItems).map(card).join("")}</div></details>`:""}`;
+  const q=normName(search);if(q)L=L.filter(i=>normName(nomeCurto(i)+" "+i.processo+" "+(i.assunto||"")+" "+(i.quemCobrar||"")+" "+(i.obs||"")).includes(q)||normProc(i.processo).includes(normProc(search)||"#"));
+  const open=L.filter(i=>!isDone(i)).sort(sortItems), done=L.filter(i=>isDone(i)&&!i.excluido).sort((a,b)=>(completedOn(b)||"")>(completedOn(a)||"")?1:-1);
+  return `<div class="head"><div><h2>Prazos</h2><p>O prazo é o dia em que você vai fazer. O fatal é a data limite. Os prazos de todo mês entram sozinhos.</p></div><button class="btn primary" data-new="prazo">+ Adicionar</button></div>
+  <input class="search" id="search" placeholder="Buscar por reclamante, processo, assunto, pessoa ou anotação" value="${esc(search)}">
+  <div class="list">${open.length?open.map(card).join(""):`<div class="empty">${search?"Nenhum resultado.":"Nada por aqui ainda. Use o Assistente ou “+ Adicionar”."}</div>`}</div>
+  ${done.length?`<details data-fd="done-${tipo}" ${openFalta.has("done-"+tipo)?"open":""}><summary>Concluídos (${done.length})</summary><div class="list" style="margin-top:8px">${done.map(card).join("")}</div></details>`:""}`;
 }
 function renderDocs(){
-  const q=normName(search);const match=i=>!q||normName(i.reclamante+" "+i.processo+" "+(i.assunto||"")+" "+(i.quemCobrar||"")).includes(q)||normProc(i.processo).includes(normProc(search)||"#");
-  const sol=items.filter(i=>i.tipo==="docs"&&match(i)).filter(i=>!docFilter.length||docFilter.every(d=>(i.faltando||[]).includes(d))).sort(sortItems);
-  const mont=items.filter(i=>i.tipo==="pasta"&&!i.pastaFeita&&match(i)).sort(sortItems);
-  const feitas=items.filter(i=>i.tipo==="pasta"&&i.pastaFeita&&match(i)).sort((a,b)=>a.pastaFeita<b.pastaFeita?1:-1);
-  const sub=[["sol","Solicitações",sol.length],["pasta","Montagem de pasta",mont.length],["feitas","Pastas feitas",null]];
-  const desc={sol:"Documentos que você pediu. Ao marcar Enviado, o sistema pergunta se chegou tudo.",pasta:"Documentos completos: falta montar a pasta. Marque quando a pasta estiver pronta.",feitas:"Pastas concluídas, com a data em que você terminou."}[docSub];
-  let body;
-  if(docSub==="sol")body=`<div class="panel filters"><label>Filtrar por documento faltante</label><div class="chips">${CHECKLIST.map(d=>`<button class="chip f ${docFilter.includes(d)?"on":""}" data-df="${esc(d)}">${esc(d)}</button>`).join("")}</div></div>
-    <div class="list">${sol.length?sol.map(card).join(""):`<div class="empty">${search||docFilter.length?"Nenhum resultado para esse filtro.":"Nenhuma solicitação aberta."}</div>`}</div>`;
-  else if(docSub==="pasta")body=`<div class="list">${mont.length?mont.map(card).join(""):`<div class="empty">Nenhuma pasta para montar agora.</div>`}</div>`;
-  else body=`<div class="panel">${feitas.length?`<div class="tbl-wrap"><table style="min-width:0"><thead><tr><th>Reclamante</th><th>Pasta concluída em</th><th></th></tr></thead><tbody>${feitas.map(i=>`<tr><td><b>${esc(i.reclamante||i.processo||"—")}</b></td><td>${br(i.pastaFeita)}</td><td style="text-align:right"><button class="btn small ghost" data-tf="pastaFeita" data-id="${i.id}">Desfazer</button></td></tr>`).join("")}</tbody></table></div>`:`<div class="empty" style="margin:14px">Nenhuma pasta concluída ainda.</div>`}</div>`;
-  return `<div class="head"><div><h2>Documentos e pastas</h2><p>${desc}</p></div>${docSub!=="feitas"?`<button class="btn primary" data-new="${docSub==="sol"?"docs":"pasta"}">+ Adicionar</button>`:""}</div>
-  <div class="subtabs">${sub.map(([k,l,n])=>`<button class="subtab" data-sub="${k}" aria-current="${docSub===k}">${l}${n?` <span class="n">${n}</span>`:""}</button>`).join("")}</div>
+  const q=normName(search);const match=i=>!q||normName(nomeCurto(i)+" "+i.processo+" "+(i.assunto||"")+" "+(i.quemCobrar||"")).includes(q)||normProc(i.processo).includes(normProc(search)||"#");
+  const pend=items.filter(i=>i.tipo==="docs"&&!isDone(i)&&match(i)).filter(i=>!docFilter.length||docFilter.every(d=>(i.faltando||[]).includes(d))).sort(sortItems);
+  const feitas=items.filter(i=>i.tipo==="docs"&&isDone(i)&&!i.excluido&&match(i)).sort((a,b)=>a.pastaMontada<b.pastaMontada?1:-1);
+  if(docSub!=="feitas")docSub="sol";
+  const body=docSub==="sol"?`<div class="panel filters"><label>Filtrar por documento faltante</label><div class="chips">${CHECKLIST.map(d=>`<button class="chip f ${docFilter.includes(d)?"on":""}" data-df="${esc(d)}">${esc(d)}</button>`).join("")}</div></div>
+    <div class="list">${pend.length?pend.map(card).join(""):`<div class="empty">${search||docFilter.length?"Nenhum resultado para esse filtro.":"Nenhuma solicitação aberta."}</div>`}</div>`
+   :`<div class="panel">${feitas.length?`<div class="tbl-wrap"><table style="min-width:0"><thead><tr><th>Reclamante</th><th>Pasta montada em</th><th></th></tr></thead><tbody>${feitas.map(i=>`<tr><td><b>${esc(nomeCurto(i))}</b></td><td>${br(i.pastaMontada)}</td><td style="text-align:right"><button class="btn small ghost" data-tf="pastaMontada" data-id="${i.id}">Desfazer</button></td></tr>`).join("")}</tbody></table></div>`:`<div class="empty" style="margin:14px">Nenhuma pasta concluída ainda.</div>`}</div>`;
+  return `<div class="head"><div><h2>Documentos e pastas</h2><p>Solicitar documentos e montar pasta é uma tarefa só: marque os documentos que faltam, depois <b>Todos os documentos recebidos</b> e, por fim, <b>Pasta montada e enviada</b>.</p></div><button class="btn primary" data-new="docs">+ Adicionar</button></div>
+  <div class="subtabs"><button class="subtab" data-sub="sol" aria-current="${docSub==="sol"}">Pendentes <span class="n">${items.filter(i=>i.tipo==="docs"&&!isDone(i)).length}</span></button><button class="subtab" data-sub="feitas" aria-current="${docSub==="feitas"}">Pastas feitas</button></div>
   <input class="search" id="search" placeholder="Buscar por reclamante, processo, assunto ou pessoa" value="${esc(search)}">
   ${body}`;
 }
 function chk(on,label,attrs,alt){return `<button class="check ${alt?"alt":""} ${on?"on":""}" ${attrs}><span class="box">${on?"✓":""}</span>${label}${on&&typeof on==="string"?` <small>${brs(on)}</small>`:""}</button>`}
 function card(it){
-  const u=urgency(it), c=it.checks||{};
-  const meta=[["Solicitado",it.dataSolic],["Prazo",it.prazo],["Fatal",it.fatal],["Montar pasta",it.montarPasta],["Audiência",it.audiencia]].filter(x=>x[1]).map(([l,v])=>`<span>${l}: <b>${br(v)}</b></span>`).join("");
+  const u=urgency(it),done=isDone(it),m=mainDate(it);
+  const meta=[it.dataSolic?`<span>Solicitado: <b>${br(it.dataSolic)}</b></span>`:"",m?`<span>Prazo: <b>${br(m)}</b></span>`:"",it.fatal?`<span class="lim">Fatal (limite): <b>${br(it.fatal)}</b></span>`:"",it.audiencia?`<span class="aud-p">Audiência: <b>${br(it.audiencia)}</b></span>`:""].join("");
+  const noF=it.fatal&&m===it.fatal&&!it.rec&&!done?`<div class="nofatal-note">Este prazo foi posto na data fatal dele (${br(it.fatal)}). É o último dia.</div>`:"";
   let body="";
-  if(it.tipo==="prazo") body=`<div class="actions">${chk(it.concluido,"Concluído",`data-tf="concluido" data-id="${it.id}"`)}</div>`;
-  if(it.tipo==="docs"||it.tipo==="semaud") body=`<div class="actions">${chk(it.enviado,"Enviado",`data-enviado="${it.id}"`)}</div>`;
-  if(it.tipo==="pasta") body=`<div class="meta"><span>Documentos completos em <b>${br(it.recebidoEm||it.enviado)}</b></span></div><div class="actions">${chk(it.pastaFeita,"Pasta montada",`data-tf="pastaFeita" data-id="${it.id}"`)}</div>`;
-  if(it.tipo==="docs") body+=`<details data-fd="${it.id}" ${openFalta.has(it.id)?"open":""}><summary>Documentos faltando (${(it.faltando||[]).length})</summary><div class="chips" style="margin-top:6px">${CHECKLIST.map(d=>`<button class="chip ${(it.faltando||[]).includes(d)?"on":""}" data-falta="${esc(d)}" data-id="${it.id}">${esc(d)}</button>`).join("")}</div></details>`;
-  if((it.faltando||[]).length&&it.tipo==="docs") body=`<div class="meta"><span>Falta: <b>${it.faltando.map(esc).join(", ")}</b></span></div>`+body;
-  if(it.tipo==="cadastro") body=`<div class="steps">${STEPS.map(([k,l])=>{
-      let s=chk(c[k],l,`data-step="${k}" data-id="${it.id}"`);
-      if(k==="contratos") s+=chk(c.contratosNA,"Não solicitado · cliente Pacaembu",`data-step="contratosNA" data-id="${it.id}"`,true);
-      if(k==="audiencia") s+=chk(c.semAudiencia,"Não tem audiência marcada",`data-step="semAudiencia" data-id="${it.id}"`,true);
-      return s}).join("")}</div>`;
-  if(it.tipo==="ok") body=`<div class="meta"><span>Concluído em <b>${br(it.okEm)}</b></span></div>`;
-  return `<article class="card ${isDone(it)&&it.tipo!=="ok"?"isdone":""}">
-   <div class="card-top"><div><span class="tag">${esc(category(it))}</span><div class="who">${esc(it.reclamante||it.obs||"Reclamante não informado")}</div><div class="proc">${esc(it.processo||(it.reclamante?"sem número":"tarefa sem processo"))}</div></div><span class="pill ${u.cls}">${u.txt}</span></div>
-   ${meta?`<div class="meta">${meta}</div>`:""}
+  if(it.checklist&&it.checklist.length)body+=`<div class="cklist">${it.checklist.map((c,k)=>`<button class="ck ${c.ok?"on":""}" data-ck="${k}" data-id="${it.id}"><span class="box">${c.ok?"✓":""}</span><span>${esc(c.t)}${c.ok?` <small>${brs(c.ok)}</small>`:""}</span></button>`).join("")}</div>`;
+  if(it.tipo==="docs"){
+    if((it.faltando||[]).length)body+=`<div class="meta"><span>Falta: <b>${it.faltando.map(esc).join(", ")}</b></span></div>`;
+    body+=`<details data-fd="${it.id}" ${openFalta.has(it.id)?"open":""}><summary>Documentos faltando (${(it.faltando||[]).length})</summary><div class="chips" style="margin-top:6px">${CHECKLIST.map(d=>`<button class="chip ${(it.faltando||[]).includes(d)?"on":""}" data-falta="${esc(d)}" data-id="${it.id}">${esc(d)}</button>`).join("")}</div></details>`;
+    body+=`<div class="actions">${chk(it.enviado,"Todos os documentos recebidos",`data-tf="enviado" data-id="${it.id}"`)}${chk(it.pastaMontada,"Pasta montada e enviada",`data-tf="pastaMontada" data-id="${it.id}"`)}</div>`;
+    if(it.enviado&&!it.pastaMontada)body+=`<div class="dup">Documentos recebidos em ${br(it.enviado)}. Falta marcar <b>Pasta montada e enviada</b>.</div>`;
+  }
+  if(it.tipo==="prazo")body+=`<div class="actions">${chk(it.concluido,"Concluído",`data-tf="concluido" data-id="${it.id}"`)}</div>`;
+  const notas=(it.notas||[]);const obsTxt=[(it.reclamante||it.titulo)?(it.obs||""):"",...notas.map(n=>`${brs(n.d)} ${n.t}`)].filter(Boolean).join("\n");
+  return `<article class="card ${done&&it.tipo!=="ok"?"isdone":""}">
+   <div class="card-top"><div style="min-width:0"><span class="tag">${esc(category(it))}</span>${it.rec?` <span class="tag t-mensal">Todo mês</span>`:""}<div class="who">${esc(nomeCurto(it))}</div>${it.processo?`<div class="proc">${esc(it.processo)}</div>`:""}</div><span class="pill ${u.cls}">${u.txt}</span></div>
+   ${meta?`<div class="meta">${meta}</div>`:""}${noF}
    ${it.quemCobrar?`<div class="meta"><span>Quem cobrar: <b>${esc(it.quemCobrar)}</b></span></div>`:""}
-   ${it.obs&&it.reclamante?`<p class="obs">${esc(it.obs)}</p>`:""}
    ${it.assunto?`<div class="assunto"><span><b>Assunto:</b> ${esc(it.assunto)}</span><button class="btn small ghost" data-copy="${esc(it.assunto)}">Copiar</button></div>`:""}
    ${body}
-   <div class="actions" style="justify-content:flex-end"><button class="btn small ghost" data-edit="${it.id}">Editar</button><button class="btn small ghost" data-del="${it.id}">Excluir</button></div>
+   ${obsTxt?`<div class="obsbox" tabindex="0" title="${esc(obsTxt)}"><span class="obs-l">Observações</span>${esc(obsTxt)}</div>`:""}
+   <div class="actions" style="justify-content:flex-end">${!done&&it.fatal&&!it.rec?`<button class="btn small ghost" data-adiar="${it.id}">Adiar para o próximo dia útil</button>`:""}<button class="btn small ghost" data-edit="${it.id}">Editar</button><button class="btn small ghost" data-del="${it.id}">Excluir</button></div>
   </article>`;
+}
+function toggleCk(id,k){
+  const it=clone(items.find(i=>i.id===id));const c=it.checklist[k];c.ok=c.ok?null:today();
+  const all=it.checklist.every(x=>x.ok);if(all&&!it.concluido){it.concluido=today();toast("Tudo verificado: prazo concluído")}else if(!all&&it.concluido)it.concluido=null;
+  saveItem(it);
+}
+function adiar(id){
+  const it=clone(items.find(i=>i.id===id));const t=today(),m=mainDate(it);
+  let nd=m<t?nextWorkday(t):nextBiz(m);
+  if(it.fatal&&m===it.fatal){toast(`Já está no fatal (limite) de ${br(it.fatal)}. Não dá para adiar mais.`);return}
+  if(it.fatal&&nd>it.fatal){nd=it.fatal}
+  it.prazo=nd;saveItem(it);
+  toast(nd===it.fatal?`Movido para ${br(nd)}: é o fatal (limite)`:`Prazo movido para ${br(nd)}`);
+}
+function addNota(id,txt){
+  txt=txt.trim();if(!txt)return;const it=clone(items.find(i=>i.id===id));it.notas=[...(it.notas||[]),{d:today(),t:txt}];saveItem(it);toast("Anotação salva");
 }
 
 /* ---------- modal ---------- */
 function openForm(it,onSave,msg){
   it=it?clone(it):{tipo:"prazo"};
-  if(!it.id&&!it.dataSolic&&it.tipo!=="ok")it.dataSolic=today();
+  if(!["prazo","docs"].includes(it.tipo)&&!it.id)it.tipo="prazo";
+  if(!it.id&&!it.dataSolic)it.dataSolic=today();
   const falt=new Set(it.faltando||[]);
-  const f=(k,l,type="date",hint)=>`<div class="fld"><label for="f_${k}">${l}${hint?` <span style="font-weight:400">· ${hint}</span>`:""}</label><input id="f_${k}" type="${type}" value="${esc(it[k]||"")}"></div>`;
+  const f=(k,l,type="date",hint,cls)=>`<div class="fld ${cls||""}"><label for="f_${k}">${l}${hint?` <span style="font-weight:400">· ${hint}</span>`:""}</label><input id="f_${k}" type="${type}" value="${esc(k==="prazo"?(it.prazo||""):(it[k]||""))}"></div>`;
+  const tipos=[["prazo","Prazo"],["docs","Solicitar documentos e montar pasta"]];if(!tipos.some(x=>x[0]===it.tipo))tipos.push([it.tipo,TIPOS[it.tipo]||it.tipo]);
   modalRoot.innerHTML=`<div class="modal-bg" id="mbg"><form class="modal panel" id="mform" novalidate><h3>${it.id?"Editar":"Novo item"}</h3>
-   <div class="fld"><label for="f_tipo">Campo</label><select id="f_tipo">${Object.entries(TIPOS).map(([k,v])=>`<option value="${k}" ${it.tipo===k?"selected":""}>${v}</option>`).join("")}</select></div>
+   <div class="fld"><label for="f_tipo">Tipo</label><select id="f_tipo">${tipos.map(([k,v])=>`<option value="${k}" ${it.tipo===k?"selected":""}>${v}</option>`).join("")}</select></div>
+   ${it.titulo?f("titulo","Título","text"):""}
    <div class="grid2">${f("reclamante","Reclamante","text")}${f("processo","Nº do processo","text")}</div>
-   <div class="grid2">${f("dataSolic","Data da solicitação","date","hoje, se não mudar")}${f("fatal","Prazo fatal *")}${f("prazo","Cobrar em","date","vazio = 1 dia útil antes do fatal")}${f("montarPasta","Montar pasta em")}${f("audiencia","Audiência")}${f("quemCobrar","Quem cobrar","text")}</div>
+   <div class="grid3"><div class="fld"><label>Data da solicitação <span style="font-weight:400">· automática</span></label><div class="auto-d">${br(it.dataSolic)||br(today())}</div></div>${f("prazo","Prazo","date","dia em que vai fazer")}${f("fatal","Fatal (limite) *","date","",'fld-lim')}</div>
+   <div class="grid2"><div class="fld" id="fAudWrap"><label for="f_audiencia" id="fAudLab">Audiência</label><input id="f_audiencia" type="date" value="${esc(it.audiencia||"")}"></div>${f("quemCobrar","Quem cobrar","text")}</div>
    <div class="fld" id="fFaltaWrap"><label>Documentos faltando *</label><div class="chips" id="fFalta">${CHECKLIST.map(d=>`<button type="button" class="chip ${falt.has(d)?"on":""}" data-ff="${esc(d)}">${esc(d)}</button>`).join("")}</div></div>
    ${f("assunto","Assunto do e-mail","text")}
-   <div class="fld"><label for="f_obs">Observações</label><textarea id="f_obs" rows="3">${esc(it.obs||"")}</textarea></div>
+   <div class="fld"><label for="f_obs">Observações</label><textarea id="f_obs" rows="4">${esc(it.obs||"")}</textarea></div>
    <div id="fdup"></div><p class="lerr" id="ferr">${esc(msg||"")}</p>
    <div class="actions" style="justify-content:flex-end"><button type="button" class="btn ghost" id="mcancel">Cancelar</button><button class="btn primary" type="submit">Salvar</button></div></form></div>`;
-  const syncTipo=()=>{fFaltaWrap.hidden=f_tipo.value!=="docs"};f_tipo.onchange=syncTipo;syncTipo();
+  const syncTipo=()=>{const dz=f_tipo.value==="docs";fFaltaWrap.hidden=!dz;fAudLab.innerHTML=dz?"Audiência * <span style=\"font-weight:400\">· limite para conseguir os documentos</span>":"Audiência <span style=\"font-weight:400\">· opcional, só como referência</span>";fAudWrap.classList.toggle("fld-lim",dz)};f_tipo.onchange=syncTipo;syncTipo();
   fFalta.onclick=e=>{const c=e.target.closest("[data-ff]");if(!c)return;const d=c.dataset.ff;falt.has(d)?falt.delete(d):falt.add(d);c.classList.toggle("on",falt.has(d))};
+  const DK=["prazo","fatal","audiencia"];
   const upd=()=>{const p={processo:f_processo.value,reclamante:f_reclamante.value};const d=findDups(p);const others=x=>x.filter(i=>i.id!==it.id);
-    const a=others(d.byProc),b=others(d.byName);fdup.innerHTML=(a.length||b.length?`<div class="dup">${a.length?`Já existe ${a.length} item com este processo (${a.map(i=>TIPOS[i.tipo]).join(", ")}).`:""} ${b.length?`Mesmo reclamante em outro processo: ${b.map(i=>esc(i.processo)).join(", ")}.`:""}</div>`:"")
-      +dateWarnings(["dataSolic","prazo","fatal","montarPasta","audiencia"].map(k=>document.getElementById("f_"+k).value))};
-  f_processo.oninput=upd;f_reclamante.oninput=upd;["dataSolic","prazo","fatal","montarPasta","audiencia"].forEach(k=>document.getElementById("f_"+k).addEventListener("input",upd));upd();
+    const a=others(d.byProc),b=others(d.byName);fdup.innerHTML=(a.length||b.length?`<div class="dup">${a.length?`Já existe ${a.length} item com este processo (${a.map(i=>esc(category(i))).join(", ")}).`:""} ${b.length?`Mesmo reclamante em outro processo: ${b.map(i=>esc(i.processo)).join(", ")}.`:""}</div>`:"")
+      +dateWarnings(DK.map(k=>document.getElementById("f_"+k).value))};
+  f_processo.oninput=upd;f_reclamante.oninput=upd;DK.forEach(k=>document.getElementById("f_"+k).addEventListener("input",upd));upd();
   mcancel.onclick=closeModal;mbg.onclick=e=>{if(e.target.id==="mbg")closeModal()};
-  mform.onsubmit=e=>{e.preventDefault();["tipo","reclamante","processo","dataSolic","prazo","fatal","montarPasta","audiencia","quemCobrar","assunto","obs"].forEach(k=>it[k]=document.getElementById("f_"+k).value.trim()||null);
+  mform.onsubmit=e=>{e.preventDefault();["tipo","reclamante","processo","prazo","fatal","audiencia","quemCobrar","assunto","obs"].concat(it.titulo?["titulo"]:[]).forEach(k=>it[k]=document.getElementById("f_"+k).value.trim()||null);
     if(it.tipo==="docs")it.faltando=CHECKLIST.filter(d=>falt.has(d));
-    const err=validate(it);if(err){ferr.textContent=err;(it.fatal?fFaltaWrap:f_fatal).scrollIntoView({block:"center",behavior:"smooth"});if(!it.fatal)f_fatal.focus();return}
-    applyDefaults(it);if(!it.criadoEm)it.criadoEm=new Date().toISOString();closeModal();(onSave||saveItem)(it);toast("Salvo em "+TIPOS[it.tipo])};
+    const err=validate(it);if(err){ferr.textContent=err;(/audiência/.test(err)?fAudWrap:/documentos/.test(err)?fFaltaWrap:f_fatal).scrollIntoView({block:"center",behavior:"smooth"});return}
+    delete it.montarPasta;applyDefaults(it);if(!it.criadoEm)it.criadoEm=new Date().toISOString();closeModal();(onSave||saveItem)(it);toast("Salvo")};
 }
 function closeModal(){modalRoot.innerHTML=""}
 /* ao marcar Enviado: pergunta se chegou tudo; se sim, vai para Montagem de pasta */
@@ -801,7 +951,7 @@ let tt;function toast(m){clearTimeout(tt);let el=document.querySelector(".toast"
 document.addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;const d=b.dataset;
   if(d.rot){const t=today(),dia=dias[t]||{};
-    if(d.rot==="manha"){saveDia(t,{manha:dia.manha?null:true});toast(dia.manha?"Desmarcado":"Tarefas do dia enviadas")}
+    if(d.rot!=="fim"){saveDia(t,{[d.rot]:dia[d.rot]?null:true});toast(dia[d.rot]?"Desmarcado":"Feito")}
     else{const on=!dia.fim;saveDia(t,{fim:on?nowHM():null,saida:on?nowHM():null});toast(on?"Saída registrada às "+nowHM():"Saída removida")}
     return}
   if(b.id==="btnSair"){PASS=null;location.reload();return}
@@ -809,10 +959,13 @@ document.addEventListener("click",e=>{
   if(d.v){try{localStorage.setItem("rp_view",d.v)}catch(err){}view=d.v;search="";statFilter=null;render();window.scrollTo({top:0})}
   else if(d.stat){drawer={stat:d.stat};render()}
   else if(d.dclose){drawer=null;render()}
-  else if(d.newday)openForm({tipo:"prazo",prazo:d.newday});
+  else if(d.newday)openForm({tipo:"prazo",prazo:d.newday,fatal:d.newday});
   else if(d.cal!==undefined){if(d.cal==="0"){calMonth=today().slice(0,7);selDay=today()}else{const[y,m]=calMonth.split("-").map(Number);const n=new Date(y,m-1+Number(d.cal),1);calMonth=iso(n).slice(0,7)}render()}
   else if(d.day){selDay=d.day;drawer={day:d.day};render()}
   else if(d.sub){docSub=d.sub;search="";render()}
+  else if(d.wk!==undefined){weekOff=d.wk==="0"?0:weekOff+Number(d.wk);render()}
+  else if(d.ck!==undefined)toggleCk(d.id,+d.ck);
+  else if(d.adiar)adiar(d.adiar);
   else if(d.tnovos)oferecerTransferencia();
   else if(d.conftxt)conferirTexto(document.getElementById("confTxt").value);
   else if(d.enviado)askEnviado(d.enviado);
@@ -828,8 +981,13 @@ document.addEventListener("click",e=>{
 document.addEventListener("change",e=>{const el=e.target;
   if(el.id==="pdfIn"){conferirArquivos([...el.files]);return}
   if(el.id==="xlsIn"){importarExcel(el.files[0]);return}
-  if(el.id==="entrada"){saveDia(today(),{entrada:el.value||null});toast("Entrada registrada")}
-  else if(el.dataset.pd){saveDia(el.dataset.pd,{[el.dataset.pk]:el.value||null});toast("Ponto atualizado")}});
+});
+/* ponto: só salva quando você termina de digitar (sai do campo ou aperta Enter) */
+document.addEventListener("focusout",e=>{const el=e.target;if(!el.matches||!el.matches('input[type="time"]'))return;
+  if(el.id==="entrada"){if((dias[today()]||{}).entrada!==(el.value||undefined)&&el.value!==((dias[today()]||{}).entrada||"")){saveDia(today(),{entrada:el.value||null});toast("Entrada registrada")}}
+  else if(el.dataset.pd){const cur=(dias[el.dataset.pd]||{})[el.dataset.pk]||"";if(el.value!==cur){saveDia(el.dataset.pd,{[el.dataset.pk]:el.value||null});toast("Ponto atualizado")}}});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches&&e.target.matches('input[type="time"]'))e.target.blur()});
+document.addEventListener("submit",e=>{const f=e.target;if(f.dataset&&f.dataset.nota){e.preventDefault();addNota(f.dataset.nota,f.querySelector("input").value)}});
 document.addEventListener("input",e=>{if(e.target.id==="baseSearch"){baseQ=e.target.value;const pos=e.target.selectionStart;render();const s=document.getElementById("baseSearch");s.focus();s.setSelectionRange(pos,pos);return}
   if(e.target.id==="search"){search=e.target.value;const pos=e.target.selectionStart;render();const s=document.getElementById("search");s.focus();s.setSelectionRange(pos,pos)}});
 
@@ -837,10 +995,10 @@ document.addEventListener("input",e=>{if(e.target.id==="baseSearch"){baseQ=e.tar
 let pending=[];
 function bot(html){const m=document.createElement("div");m.className="msg bot";m.innerHTML=html;msgs.appendChild(m);msgs.scrollTop=msgs.scrollHeight;return m}
 function me(t){const m=document.createElement("div");m.className="msg me";m.textContent=t;msgs.appendChild(m);msgs.scrollTop=msgs.scrollHeight}
-bot("Oi, Le! Me mande prazos, pedidos de documentos ou processos para cadastrar, um ou vários de uma vez. Eu separo reclamante, processo, datas, assunto e quem cobrar, e aviso se o processo já estiver no sistema.");
+bot("Oi, Le! Me mande prazos ou pedidos de documentos, um ou vários de uma vez. Eu separo reclamante, processo, datas, assunto e quem cobrar, e aviso se o processo já estiver no sistema.");
 
 const SYS=`Você organiza tarefas de uma advogada trabalhista brasileira (construtora Pacaembu). Hoje é {HOJE}. Converta o texto em itens JSON.
-Campos de cada item: tipo ("prazo" = prazo/tarefa avulsa como apólice, GRU, montar pasta, avisar alguém; "docs" = solicitação de documentos para montar pasta; "cadastro" = processo novo para cadastrar; "semaud" = processo já cadastrado sem audiência com docs solicitados), reclamante, processo (formato CNJ NNNNNNN-DD.AAAA.J.TR.OOOO), dataSolic, prazo (data de cobrança/prazo interno), fatal (prazo fatal), montarPasta, audiencia (todas as datas em AAAA-MM-DD; sem ano = ano corrente, ou próximo se já passou muito), quemCobrar (nome da pessoa a cobrar/avisar), assunto (assunto do e-mail, exato), obs (observação curta e clara), faltando (lista de documentos faltantes usando apenas: ${CHECKLIST.join("; ")}).
+Campos de cada item: tipo ("prazo" = prazo/tarefa, como contestação, embargos, manifestação, apólice, GRU, avisar alguém; "docs" = solicitar documentos e montar pasta), reclamante, processo (formato CNJ NNNNNNN-DD.AAAA.J.TR.OOOO), dataSolic, prazo (dia em que ela vai fazer a tarefa), fatal (data limite), audiencia (todas as datas em AAAA-MM-DD; sem ano = ano corrente, ou próximo se já passou muito), quemCobrar (nome da pessoa a cobrar/avisar), assunto (assunto do e-mail, exato), obs (observação curta e clara), faltando (lista de documentos faltantes usando apenas: ${CHECKLIST.join("; ")}). Se ela der só uma data, use como fatal e como prazo.
 Se "prazo e fatal no mesmo dia", repita a data. Blocos separados por linhas de traços são itens distintos. Use null para o que não houver.
 LISTA DO DIA: se o texto for uma lista de atividades (marcadores, como a lista enviada no Teams), cada marcador é um item separado: tipo "prazo", prazo = hoje, fatal = hoje, obs = a atividade escrita de forma clara (sem o número do processo), reclamante e processo se aparecerem, e concluido = hoje se a linha disser FEITO (senão null).
 Se o texto não disser o prazo fatal, deixe fatal null (a usuária completa). Não invente datas.`+`
@@ -899,7 +1057,7 @@ function propHTML(p,i){
   const d=findDups(p);
   const dup=d.byProc.length?`<div class="dup">Atenção: processo já cadastrado (${d.byProc.map(x=>TIPOS[x.tipo]+(x.obs?" – "+esc(x.obs.slice(0,40)):"")).join("; ")}).</div>`:d.byName.length?`<div class="dup">Mesmo reclamante em outro processo: ${d.byName.map(x=>esc(x.processo)).join(", ")}.</div>`:"";
   const ds=[["Solic.",p.dataSolic],["Prazo",p.prazo],["Fatal",p.fatal],["Pasta",p.montarPasta],["Aud.",p.audiencia]].filter(x=>x[1]).map(x=>x[0]+" "+brs(x[1])).join(" · ");
-  return `<div class="prop" data-pi="${i}"><div class="card-top"><b>${esc(p.reclamante||"Sem reclamante")}</b><select data-ptipo="${i}" aria-label="Campo">${Object.entries(TIPOS).filter(([k])=>k!=="ok").map(([k,v])=>`<option value="${k}" ${p.tipo===k?"selected":""}>${v}</option>`).join("")}</select></div>
+  return `<div class="prop" data-pi="${i}"><div class="card-top"><b>${esc(p.reclamante||"Sem reclamante")}</b><select data-ptipo="${i}" aria-label="Campo">${Object.entries(TIPOS).filter(([k])=>k==="prazo"||k==="docs").map(([k,v])=>`<option value="${k}" ${p.tipo===k?"selected":""}>${v}</option>`).join("")}</select></div>
    <span class="proc">${esc(p.processo||"sem número")}</span>${ds?`<span>${ds}</span>`:""}${p.quemCobrar?`<span>Cobrar: <b>${esc(p.quemCobrar)}</b></span>`:""}${p.assunto?`<span class="muted">Assunto: ${esc(p.assunto)}</span>`:""}${p.obs?`<span>${esc(p.obs)}</span>`:""}${(p.faltando||[]).length?`<span>Falta: ${p.faltando.map(esc).join(", ")}</span>`:""}${p.concluido?`<span class="pill green" style="align-self:flex-start">Feito</span>`:""}
    ${dup}${dateWarnings([p.dataSolic,p.prazo,p.fatal,p.montarPasta,p.audiencia])}${validate(p)?`<div class="dup hol">${esc(validate(p))}</div>`:""}<p class="lerr perr" style="margin:0"></p><div class="actions"><button class="btn small primary" data-psave="${i}">Salvar</button><button class="btn small" data-pedit="${i}">Editar</button><button class="btn small ghost" data-pdrop="${i}">Descartar</button></div></div>`;
 }
@@ -962,7 +1120,16 @@ function tickOT(){
    <button class="btn small" data-rot="fim">Enviar relatório e registrar saída</button></div>`;
   if(ot.hidden){ot.innerHTML=html;ot.hidden=false}else{ot.querySelector(".ot-txt b").textContent=`${pad(h)}:${pad(m)}:${pad(sc)}`;const bs=ot.querySelector(".ot-bar span");bs.style.width=pct+"%";ot.querySelector(".ot-bar").setAttribute("aria-valuenow",Math.round(pct))}
 }
-setInterval(tickOT,1000);
+/* lembrete das 11h20: publicações do dia */
+let remSnooze=0;
+function tickRem(){
+  const t=today(),dia=dias[t]||{},now=new Date(),min=now.getHours()*60+now.getMinutes();
+  const show=itemsLoaded&&diasLoaded&&isWorkday(t)&&!dia.pub&&min>=11*60+20&&Date.now()>remSnooze;
+  if(!show){if(!rem.hidden)rem.hidden=true;return}
+  if(rem.hidden){rem.innerHTML=`<div class="ot-in"><span class="ot-txt">Já são ${pad(now.getHours())}h${pad(now.getMinutes())}: hora de fazer as <b style="font-family:inherit;font-size:inherit">publicações do dia</b>.</span><button class="btn small" data-rot="pub">Marcar como feito</button><button class="btn small ghost-w" id="remLater">Lembrar em 30 min</button></div>`;rem.hidden=false;
+    remLater.onclick=()=>{remSnooze=Date.now()+30*60000;rem.hidden=true}}
+}
+setInterval(()=>{tickOT();tickRem()},1000);
 boot();
 </script>
 
