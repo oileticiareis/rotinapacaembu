@@ -259,6 +259,46 @@ h2{font-family:var(--display);font-weight:400;font-size:24px;margin:0;text-wrap:
 .obs-l{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);margin-right:6px}
 .aud-p{background:var(--green-soft);color:var(--green);border-radius:6px;padding:0 6px}.aud-p b{color:var(--green)!important}
 .auto-d{border:1px dashed var(--line);border-radius:9px;padding:7px 9px;color:var(--muted);font-variant-numeric:tabular-nums}
+.jgrid{display:grid;grid-template-columns:minmax(240px,360px) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:900px){.jgrid{grid-template-columns:minmax(0,1fr)}}
+.jh{margin:0 0 8px;font-family:var(--display);font-weight:400;font-size:18px}
+.jsum,.jrel{padding:14px 16px}
+.jsum{display:flex;flex-direction:column}
+.toc{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.toc-i{display:flex;align-items:baseline;gap:6px;width:100%;border:0;background:transparent;text-align:left;padding:6px 6px;border-radius:7px;font-size:13.5px;color:var(--fg)}
+.toc-i:hover{background:var(--soft)}.toc-i:hover .toc-t{color:var(--accent)}
+.toc-n{font-family:var(--mono);font-size:11.5px;color:var(--muted);min-width:22px}
+.toc-t{flex:0 1 auto;min-width:0}
+.toc-d{flex:1 1 20px;border-bottom:1.5px dotted color-mix(in srgb,var(--muted) 60%,transparent);transform:translateY(-4px);min-width:16px}
+.toc-p{font-family:var(--mono);font-size:12px;font-weight:600}
+.jsearch{display:flex;align-items:center;gap:10px;background:var(--surface);border:2px solid var(--accent);border-radius:14px;padding:4px 16px;box-shadow:0 4px 18px rgba(224,69,127,.12)}
+.jsearch svg{width:22px;height:22px;color:var(--accent);flex:none}
+.jsearch input{flex:1;min-width:0;border:0;background:transparent;padding:12px 0;font-size:16px;outline:none}
+.jnone{display:flex;flex-direction:column;gap:4px;padding:18px;border-radius:12px;background:var(--red-soft);color:var(--red);text-align:center}
+.jnone b{font-size:15px}.jnone span{color:var(--fg);font-size:13px}
+.jtotal{padding:14px 18px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:linear-gradient(135deg,var(--accent-soft),var(--surface) 70%)}
+.jtotal>div:first-child{display:flex;align-items:baseline;gap:8px}
+.jt-l{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--accent)}
+.jtotal b{font-family:var(--display);font-weight:400}
+.jtotal>div:first-child b{font-size:40px;color:var(--accent);line-height:1}
+.jtotal-d{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--muted);font-size:12.5px}.jtotal-d b{font-size:18px;color:var(--fg)}
+.jt{display:flex;justify-content:space-between;gap:8px;text-align:left;border:0;background:transparent;border-radius:8px;padding:6px 9px;font-size:13px;color:var(--fg)}
+.jt:hover{background:var(--soft)}.jt.on{background:var(--accent-soft);font-weight:700}
+.jt .n{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.jkpis{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--muted);margin-bottom:10px}
+.jkpis b{font-family:var(--display);font-weight:400;font-size:20px;color:var(--fg)}.red-t b{color:var(--red)}
+.bars{display:flex;flex-direction:column;gap:5px}
+.barrow{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr) 30px;gap:10px;align-items:center;border:0;background:transparent;text-align:left;padding:2px 4px;border-radius:6px}
+.barrow:hover{background:var(--soft)}
+.bl{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bt{height:16px;background:color-mix(in srgb,var(--accent) 8%,var(--surface));border-radius:4px;overflow:hidden;display:flex}
+.bt .bj{display:block;height:100%;background:var(--accent)}
+.bt .bc{display:block;height:100%;background:var(--blue)}
+.bn{font-family:var(--mono);font-size:12px;text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:520px){.barrow{grid-template-columns:minmax(0,1fr) 30px}.bt{grid-column:1/-1;grid-row:2}}
+.jtxt{font-size:13px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;outline:none}
+.jtxt:hover,.jtxt:focus{-webkit-line-clamp:unset;display:block}
+.jrev .jtxt{-webkit-line-clamp:3}
 .subtabs{display:flex;gap:6px;flex-wrap:wrap}
 .subtab{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:7px 14px;font-weight:600;color:var(--muted)}
 .subtab[aria-current="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
@@ -341,7 +381,7 @@ const NEED_FATAL=["prazo","docs"];
 let docSub="sol";const openFalta=new Set();
 const STEPS=[["datajuri","Cadastro no Data Júri"],["contratos","Solicitado contratos"],["documentos","Solicitado documentos"],["pastaRT","Criada pasta de RT"],["pastaSub","Criada pasta de subsídios"],["pauta","Colocado na pauta de audiência"],["audiencia","Cadastrada audiência"]];
 
-let items=[], view=(()=>{try{const v=localStorage.getItem("rp_view");return ["painel","prazo","docs","ponto"].includes(v)?v:"painel"}catch(e){return "painel"}})(), calMonth=null, selDay=null, statFilter=null, docFilter=[], search="";
+let items=[], view=(()=>{try{const v=localStorage.getItem("rp_view");return ["painel","prazo","docs","juris","ponto"].includes(v)?v:"painel"}catch(e){return "painel"}})(), calMonth=null, selDay=null, statFilter=null, docFilter=[], search="";
 /* prazos iniciais: usados só na primeira abertura fora do Claude (GitHub) */
 const SEED=[
  {id:"kelvy-apolice",tipo:"prazo",processo:"0011785-59.2025.5.15.0027",reclamante:"Kelvy Alves Nunes",obs:"Acompanhar pagamento da apólice solicitada, com o fatal até 04/11.",assunto:"Apólice Seguro Garantia Judicial: Kelvy Alves Nunes - RT 0011785-59.2025.5.15.0027",prazo:"2026-11-03",fatal:"2026-11-04",concluido:null,criadoEm:"2026-11-03T12:00:00.000Z"},
@@ -470,7 +510,7 @@ async function boot(){
   let db=null;
   try{db=window.claude?.use?await window.claude.use("db"):null}catch(e){db=null}
   if(!db&&!window.claude){aiMode.textContent="Leitura automática ativa";await startCloud();return}
-  if(!db){localMode=true;try{const raw=localStorage.getItem("rp_items");setRaw(raw===null?SEED.map(x=>({...x})):JSON.parse(raw));BASE=JSON.parse(localStorage.getItem("rp_base")||"[]");if(raw===null)persistLocal();dias=JSON.parse(localStorage.getItem("rp_dias")||"{}")}catch(e){items=SEED.map(x=>({...x}))}
+  if(!db){localMode=true;try{const raw=localStorage.getItem("rp_items");setRaw(raw===null?SEED.map(x=>({...x})):JSON.parse(raw));BASE=JSON.parse(localStorage.getItem("rp_base")||"[]");JURIS=JSON.parse(localStorage.getItem("rp_juris")||"[]");if(raw===null)persistLocal();dias=JSON.parse(localStorage.getItem("rp_dias")||"{}")}catch(e){items=SEED.map(x=>({...x}))}
     itemsLoaded=diasLoaded=true;setStore("warn","Modo local: salvo só neste navegador");render();}
   else{
     col=db.collection("itens");diasCol=db.collection("dias");
@@ -640,7 +680,7 @@ function copy(txt,btn){navigator.clipboard?.writeText(txt).then(()=>toast("Assun
 /* ---------- Contato Diário: confere os processos trabalhistas do e-mail com a base de cadastrados ---------- */
 let BASE=[], conf=null, baseQ="", confBusy=false;
 function normItem(x){if(x.tipo==="pasta")return {...x,tipo:"docs",pastaMontada:x.pastaFeita||null,enviado:x.enviado||x.recebidoEm||null};return x}
-function setRaw(arr){const b=arr.find(x=>x.id==="_base");if(b)BASE=b.lista||[];ALLIDS=new Set(arr.map(x=>x.id));items=arr.filter(x=>x.id!=="_base"&&!x.excluido&&!["cadastro","semaud","ok"].includes(x.tipo)).map(normItem)}
+function setRaw(arr){const b=arr.find(x=>x.id==="_base");if(b)BASE=b.lista||[];ALLIDS=new Set(arr.map(x=>x.id));JURIS=arr.filter(x=>x.tipo==="juris");items=arr.filter(x=>x.id!=="_base"&&x.tipo!=="juris"&&!x.excluido&&!["cadastro","semaud","ok"].includes(x.tipo)).map(normItem)}
 let _bi=null,_bref=null;
 function baseIndex(){if(_bref!==BASE){_bi=new Map(BASE.map(r=>[normProc(r.p),r]));_bref=BASE}return _bi}
 async function saveBase(){
@@ -745,8 +785,274 @@ function renderContato(){
   </div>`;
 }
 
+/* ---------- Jurisprudências: acervo de jurisprudências e citações ---------- */
+let JURIS=[], jq="", jtema="", jPend=null, jBusy="";
+const JSZIPJS="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js";
+const TEMAS=[
+ ["Limitação temporal da responsabilidade",/limita[çc][ãa]o temporal|limite temporal|per[íi]odo em que (o trabalhador )?(efetivamente )?(lhe )?prest/i],
+ ["Responsabilidade subsidiária",/responsabilidade subsidi[áa]ria|tomador(a)? d[eo]s? servi[çc]os?|s[úu]mula (n[ºo.°]*\s*)?331/i],
+ ["Ilegitimidade passiva",/ilegitimidade/i],
+ ["Inépcia da inicial",/in[ée]pcia/i],
+ ["Domingos e feriados",/domingos?\b|feriados?\b/i],
+ ["Acordo de compensação",/compensa[çc][ãa]o de (horas|jornada)|banco de horas|s[úu]mula (n[ºo.°]*\s*)?85\b/i],
+ ["Horas extras e jornada",/horas? extras?|jornada|cart[õo]es? de ponto|intervalo intrajornada/i],
+ ["FGTS",/\bfgts\b/i],
+ ["Danos morais",/danos? mora(l|is)/i],
+ ["Multa do art. 477 da CLT",/\b477\b/i],
+ ["Verbas rescisórias e modalidade da rescisão",/verbas rescis[óo]rias|pedido de demiss[ãa]o|aviso pr[ée]vio|484-a|modalidade d[ae] (rescis|extin)/i],
+ ["Multa cominatória e obrigações de fazer",/astreinte|multa comina|obriga[çc](ão|ões) de fazer|personal[íi]ssim/i],
+ ["Seguro-desemprego",/seguro[- ]desemprego/i],
+ ["Contribuições previdenciárias e desoneração",/previdenci[áa]ri|desonera[çc]|12\.546|\bcprb\b/i],
+ ["Honorários advocatícios",/honor[áa]rios/i],
+ ["Justiça gratuita",/justi[çc]a gratuita|gratuidade/i],
+ ["Insalubridade",/insalubr/i],["Periculosidade",/periculos/i],
+ ["Alojamento",/alojamento|\bnr-?\s?18\b|\bnr-?\s?24\b/i],
+ ["Integração de parcelas e produção",/por produ[çc][ãa]o|natureza salarial|integra[çc][ãa]o d/i],
+ ["Vínculo empregatício",/v[íi]nculo (de )?empreg/i],["Terceirização",/terceiriza/i],
+ ["Prescrição",/prescri[çc]/i],["Correção monetária e juros",/corre[çc][ãa]o monet|\bjuros\b/i],
+ ["Acidente de trabalho",/acidente d[eo] trabalho/i],["Equiparação salarial",/equipara[çc][ãa]o salarial/i],["Justa causa",/justa causa/i]
+];
+const TRIB_RE=/\b(TST|STF|STJ|TRT|TRF|TJ[A-Z]{0,2}|Tribunal Regional|Tribunal Superior)\b|TRT\s*\//;
+const normT=s=>String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/\s+/g," ").trim();
+const tc=s=>s.toLowerCase().replace(/(^|[\s(\/-])(\S)/g,(m,a,b)=>a+b.toUpperCase()).replace(/\s(Da|De|Do|Das|Dos|E|Em|Ao|À|No|Na)\s/g,m=>m.toLowerCase());
+function parseRef(ref){
+  const r={tribunal:"",classe:"",processo:"",relator:"",orgao:"",dataJulg:"",dataPub:"",ano:null};
+  let m;
+  if((m=ref.match(/TRT\s*(?:da\s*)?-?\s*(\d{1,2})(?:ª|a)?(?:\s*Regi[ãa]o)?/i)))r.tribunal="TRT-"+Number(m[1]);
+  else if(/TRT\s*\/\s*SP\b/i.test(ref))r.tribunal="TRT-2";
+  else if((m=ref.match(/\b(TST|STF|STJ)\b/)))r.tribunal=m[1];
+  else if((m=ref.match(/\bTRF\s*-?\s*(\d)/)))r.tribunal="TRF-"+m[1];
+  else if((m=ref.match(/\bTJ\s*-?\s*([A-Z]{2})\b/)))r.tribunal="TJ-"+m[1];
+  if((m=ref.match(/\d{7}\s*-\s*\d{2}\s*\.\s*\d{4}\s*\.\s*\d\s*\.\s*\d{2}\s*\.\s*\d{4}/)))r.processo=m[0].replace(/\s/g,"");
+  else if((m=ref.match(/\b\d{15,20}\b/)))r.processo=m[0];
+  const CL=/^(RO|ROT|RORSum|ROPS|RR|RRAg|AIRR|ARR|AP|AgR|Ag|ED|EDcl|AIRO|MS|AR|ROAR|E|E-RR|AgRR|RE|REsp|AREsp)$/i;
+  if((m=ref.match(/-\s*([A-Za-z-]{1,8})\s*:/))&&CL.test(m[1]))r.classe=m[1];else if((m=ref.match(/\b(RORSum|ROPS|ROT|RRAg|AIRR|ARR|RR|RO|AP)\b/)))r.classe=m[1];
+  if((m=ref.match(/Relator[a]?\.?\s*:?\s*([^,;)]+)/i)))r.relator=tc(m[1].trim());
+  if((m=ref.match(/((?:\d+ª|Primeira|Segunda|Terceira|Quarta|Quinta|Sexta|S[ée]tima|Oitava|Nona|D[ée]cima[^,;)]*?)\s+Turma|SB?DI-?\s?[I12]+|Tribunal Pleno|Pleno|[ÓO]rg[ãa]o Especial)/i)))r.orgao=m[1];
+  if((m=ref.match(/Julgamento\s*:?\s*(\d{2}\/\d{2}\/\d{4})/i)))r.dataJulg=m[1];
+  if((m=ref.match(/(?:Publica[çc][ãa]o|publicado em|DEJT|DJe?)\s*:?\s*(?:em\s*)?(\d{2}\/\d{2}\/\d{4})/i)))r.dataPub=m[1];
+  const ys=(ref.match(/\d{2}\/\d{2}\/(\d{4})/g)||[]).map(x=>Number(x.slice(-4)));
+  if(ys.length)r.ano=Math.max(...ys);
+  else if(r.processo){const d=r.processo.replace(/\D/g,"");let y=d.length===20?Number(d.slice(9,13)):0;if(!(y>1980&&y<2100)){const mm=d.match(/(19[89]\d|20[0-4]\d)/);y=mm?Number(mm[1]):0}if(y>1980&&y<2100)r.ano=y}
+  return r;
+}
+function temasDe(heading,texto){
+  const caps=(texto.match(/^[^a-zà-ÿ]{8,}?(?=\s[A-ZÀ-Ý][a-zà-ÿ]|$)/)||[""])[0];
+  const pick=src=>TEMAS.filter(([,re])=>re.test(src)).map(t=>t[0]);
+  const h=pick(heading||""),c=pick(caps),all=[...new Set([...h,...c,...pick(texto)])];
+  return {tema:h[0]||c[0]||all[0]||"Outros temas",temas:all.slice(0,5),caps};
+}
+function palavrasDe(it,caps){
+  const out=new Set(it.temas||[]);
+  (caps||"").split(/\.\s+|\.$/).map(x=>x.replace(/^[IVX]+\.\s*/,"").trim()).filter(x=>x.length>3&&x.length<70).forEach(x=>out.add(tc(x)));
+  const t=it.texto+" "+(it.referencia||"");
+  (t.match(/S[úu]mula\s*(?:n[ºo.°]*\s*)?\d+(?:,?\s*(?:item\s*)?[IVX]+\b)?/gi)||[]).forEach(x=>out.add(x.replace(/\s+/g," ").replace(/^s/,"S")));
+  (t.match(/\bOJ\s*(?:n[ºo.°]*\s*)?\d+/gi)||[]).forEach(x=>out.add(x.toUpperCase()));
+  (t.match(/\bLei\s*(?:n[ºo.°]*\s*)?[\d.]+\/\d{2,4}/gi)||[]).forEach(x=>out.add(x.replace(/\s+/g," ")));
+  (t.match(/\bart(?:igo|\.)?\s*\d+[^,;.]{0,25}?\b(?:da|do)\s+(CLT|CPC|CF|CC|CTN)\b/gi)||[]).forEach(x=>out.add(x.replace(/\s+/g," ")));
+  if(it.tribunal)out.add(it.tribunal);
+  return [...out].slice(0,14);
+}
+function jKey(it){return it.processo?(it.tribunal+"|"+it.processo.replace(/\D/g,"")):"t|"+normT(it.texto).slice(0,160)}
+function jIsDup(it){const k=jKey(it),t=normT(it.texto).slice(0,160);return JURIS.find(j=>jKey(j)===k||normT(j.texto).slice(0,160)===t)}
+function mkJuris(teor,heading,kind,origem){
+  teor=teor.replace(/\s+/g," ").trim();
+  const m=teor.match(/\(((?:[^()]|\([^()]*\))*)\)\s*\.?\s*$/);
+  const referencia=m?"("+m[1]+")":"";const texto=m?teor.slice(0,m.index).trim():teor;
+  const r=kind==="jurisprudencia"?parseRef(referencia):{ano:((referencia.match(/(?:19|20)\d{2}/g)||[]).map(Number).sort().pop())||null};
+  const tm=temasDe(heading,texto);
+  const it={tipo:"juris",kind,teor,texto,referencia,...r,tema:tm.tema,temas:tm.temas,origem:origem||"",secao:heading?tc(heading.replace(/^(SUCESSIVAMENTE|CAUTELARMENTE|EVENTUALMENTE)\.\s*/i,"")):""};
+  it.palavras=palavrasDe(it,tm.caps);
+  it.id="j"+Math.abs([...jKey(it)].reduce((h,c)=>(h*31+c.charCodeAt(0))|0,7)).toString(36);
+  return it;
+}
+const isHeading=t=>t.length<260&&/[A-ZÀ-Ý]{3}/.test(t)&&!/[a-zà-ÿ]{3}/.test(t.replace(/\bn[ºo°]\b/g,""));
+/* extrai jurisprudências e citações de uma lista de parágrafos [{t,ind}] */
+function extrair(paras,origem){
+  const out=[];let heading="";
+  paras.forEach((p,i)=>{
+    const t=p.t.replace(/\s+/g," ").trim();if(!t)return;
+    if(isHeading(t)&&!/\)\s*\.?$/.test(t)){heading=t;return}
+    const m=t.match(/\(((?:[^()]|\([^()]*\))*)\)\s*\.?\s*$/);const ref=m?m[1]:"";
+    if(m&&/\bId\.?\s|\bfls?\.\s*\d/i.test(ref)&&!TRIB_RE.test(ref))return;
+    if(m&&TRIB_RE.test(ref)&&/\d{5,}|Rel(ator|\.)|Julgamento|Publica/i.test(ref)&&t.length-ref.length>40){
+      let teor=t;
+      if(t.length-ref.length<120&&!p.ind&&i>0&&paras[i-1].t.trim()&&!isHeading(paras[i-1].t.trim()))teor=paras[i-1].t.trim()+" "+t;
+      out.push(mkJuris(teor,heading,"jurisprudencia",origem));return}
+    if(p.ind&&t.length>60){
+      if(/^["“]/.test(t)&&/\bId\.?\s/.test(t))return;
+      if(m&&/[A-ZÀ-Ý]{3,}/.test(ref))out.push(mkJuris(t,heading,"citacao",origem));
+    }
+  });
+  const seen=new Set();return out.filter(j=>!seen.has(j.id)&&seen.add(j.id));
+}
+function textoParaParas(text){
+  const lines=text.replace(/\r/g,"").split("\n");const paras=[];let cur="";
+  lines.forEach(l=>{const s=l.trim();if(!s){if(cur){paras.push(cur);cur=""}return}
+    cur=cur?cur+" "+s:s;if(/[.:;)"”]\s*$/.test(s)||isHeading(s)){paras.push(cur);cur=""}});
+  if(cur)paras.push(cur);return paras.map(t=>({t,ind:0}));
+}
+async function docxParas(file){
+  await loadScript(JSZIPJS);const zip=await window.JSZip.loadAsync(await file.arrayBuffer());
+  const xml=await zip.file("word/document.xml").async("string");const doc=new DOMParser().parseFromString(xml,"application/xml");
+  const W="http://schemas.openxmlformats.org/wordprocessingml/2006/main";
+  return [...doc.getElementsByTagNameNS(W,"p")].map(p=>{let t="";
+    p.querySelectorAll("*").forEach(n=>{if(n.namespaceURI!==W)return;if(n.localName==="t")t+=n.textContent;else if(n.localName==="tab")t+=" ";else if(n.localName==="br")t+=" "});
+    const ind=p.getElementsByTagNameNS(W,"ind")[0];const left=ind?Number(ind.getAttributeNS(W,"left")||ind.getAttributeNS(W,"start")||0):0;
+    return {t,ind:left>200}});
+}
+async function lerArquivoJuris(file){
+  if(/\.docx$/i.test(file.name))return docxParas(file);
+  if(/\.pdf$/i.test(file.name))return textoParaParas(await pdfText(file));
+  return textoParaParas(await file.text());
+}
+async function enriquecerIA(lista){
+  if(!sample||!lista.length)return;
+  try{jBusy="Gerando temas e palavras-chave com IA…";render();
+    const r=await sample.json([{role:"user",content:`Você organiza um acervo de jurisprudência trabalhista. Para cada item abaixo, escolha o tema principal (de preferência um destes: ${TEMAS.map(t=>t[0]).join("; ")}; se nenhum servir, crie um tema curto) e de 6 a 10 palavras-chave úteis para busca (teses, institutos, súmulas, artigos). Responda só JSON: {"itens":[{"i":0,"tema":"...","palavras":["..."]}]}\n\n`+lista.map((j,i)=>`[${i}] Seção da peça: ${j.secao||"-"}\n${j.texto.slice(0,700)}`).join("\n\n")}],{modelTier:"quick",cache:false});
+    (r.itens||[]).forEach(x=>{const j=lista[x.i];if(!j)return;if(x.tema)j.tema=String(x.tema).slice(0,80);if(Array.isArray(x.palavras))j.palavras=[...new Set([...x.palavras.map(String),...j.palavras])].slice(0,16)});
+  }catch(e){}finally{jBusy=""}
+}
+async function importarJuris(file,texto){
+  jBusy="Lendo o documento…";render();let paras;
+  try{paras=file?await lerArquivoJuris(file):textoParaParas(texto)}catch(e){jBusy="";render();toast("Não consegui ler esse arquivo. Tente .docx, .pdf ou cole o texto.");return}
+  const origem=file?file.name.replace(/\.[^.]+$/,""):"Texto colado";
+  let lista=extrair(paras,origem);
+  if(!lista.length&&!file&&texto.trim().length>40)lista=[mkJuris(texto,"",TRIB_RE.test(texto)?"jurisprudencia":"citacao","Texto colado")];
+  if(!lista.length){jBusy="";render();toast("Não encontrei jurisprudências nem citações nesse documento.");return}
+  await enriquecerIA(lista.filter(j=>!jIsDup(j)));
+  jBusy="";jPend=lista.map(j=>{const dup=jIsDup(j);const antiga=j.ano&&j.ano<2015;return {j,dup:!!dup,antiga,sel:!dup&&!antiga}});
+  render();abrirRevisao();
+}
+function abrirRevisao(){
+  if(!jPend)return;const n=jPend.length,nd=jPend.filter(x=>x.dup).length,na=jPend.filter(x=>x.antiga&&!x.dup).length;
+  modalRoot.innerHTML=`<div class="modal-bg" id="mbg"><div class="modal panel ask" role="dialog" style="width:min(820px,100%)"><h3>${n} ${n===1?"item encontrado":"itens encontrados"}</h3>
+   <p class="muted" style="margin:0">${n-nd} novos${nd?` · ${nd} já estão no acervo (não serão salvos)`:""}${na?` · ${na} anteriores a 2015 (arriscado, desmarcados)`:""}. Confira o tema e as palavras-chave antes de salvar.</p>
+   <div class="list">${jPend.map((x,k)=>{const j=x.j;return `<div class="card jrev ${x.dup?"isdone":""}" style="gap:6px">
+     <div class="card-top"><label class="opt" style="border:0;padding:0;background:none"><input type="checkbox" class="jsel" data-k="${k}" ${x.sel?"checked":""} ${x.dup?"disabled":""}> <b>${j.kind==="citacao"?"Citação":"Jurisprudência"} · ${esc(j.tribunal||"")}${j.ano?" · "+j.ano:""}</b></label>
+     ${x.dup?`<span class="pill grey">Já está no acervo</span>`:x.antiga?`<span class="pill red">Anterior a 2015: arriscado</span>`:`<span class="pill green">Nova</span>`}</div>
+     <div class="jtxt">${esc(j.texto)}</div><div class="proc" style="white-space:normal">${esc(j.referencia)}</div>
+     ${x.dup?"":`<div class="grid2"><div class="fld"><label>Tema</label><input class="jtema" data-k="${k}" list="jtemas" value="${esc(j.tema)}"></div><div class="fld"><label>Palavras-chave (separe por vírgula)</label><input class="jpal" data-k="${k}" value="${esc(j.palavras.join(", "))}"></div></div>`}</div>`}).join("")}</div>
+   <datalist id="jtemas">${[...new Set([...TEMAS.map(t=>t[0]),...JURIS.map(j=>j.tema)])].map(t=>`<option value="${esc(t)}">`).join("")}</datalist>
+   <div class="actions" style="justify-content:flex-end"><button class="btn ghost" id="jrCancel">Cancelar</button><button class="btn primary" id="jrSave">Salvar selecionados</button></div></div></div>`;
+  jrCancel.onclick=()=>{jPend=null;closeModal()};
+  jrSave.onclick=()=>{
+    document.querySelectorAll(".jtema").forEach(i=>jPend[i.dataset.k].j.tema=i.value.trim()||"Outros temas");
+    document.querySelectorAll(".jpal").forEach(i=>jPend[i.dataset.k].j.palavras=i.value.split(",").map(x=>x.trim()).filter(Boolean));
+    const sel=[...document.querySelectorAll(".jsel:checked")].map(i=>jPend[i.dataset.k]);
+    sel.forEach(x=>saveJuris({...x.j,criadoEm:new Date().toISOString()}));
+    const nd=jPend.filter(x=>x.dup).length,na=jPend.filter(x=>x.antiga&&!x.dup&&!sel.includes(x)).length;
+    toast(`${sel.length} salvo${sel.length===1?"":"s"} no acervo${nd?` · ${nd} já existia${nd===1?"":"m"}`:""}${na?` · ${na} anterior${na===1?"":"es"} a 2015 não salvo${na===1?"":"s"}`:""}`);
+    jPend=null;closeModal();
+  };
+}
+function saveJuris(j){
+  const ix=JURIS.findIndex(x=>x.id===j.id);if(ix>=0)JURIS[ix]=j;else JURIS.push(j);render();
+  if(cloudMode){cloudWrite("upsert",{item:j});return}
+  if(localMode){try{localStorage.setItem("rp_juris",JSON.stringify(JURIS))}catch(e){}return}
+  const d={...j};delete d.id;col.doc(j.id).set(d).catch(()=>toast("Não consegui salvar no acervo"));
+}
+function deleteJuris(ids){
+  JURIS=JURIS.filter(j=>!ids.includes(j.id));render();
+  ids.forEach(id=>{if(cloudMode)cloudWrite("delete",{id});else if(localMode){try{localStorage.setItem("rp_juris",JSON.stringify(JURIS))}catch(e){}}else col.doc(id).delete().catch(()=>{})});
+}
+async function procurarParaExcluir(file,texto){
+  let paras;try{paras=file?await lerArquivoJuris(file):textoParaParas(texto)}catch(e){toast("Não consegui ler esse arquivo.");return}
+  const achadas=extrair(paras,"").map(jIsDup).filter(Boolean);
+  const t=normT(file?"":texto);if(t.length>40)JURIS.forEach(j=>{if(t.includes(normT(j.texto).slice(0,120))||normT(j.texto).includes(t.slice(0,120)))achadas.push(j)});
+  const lista=[...new Set(achadas)];
+  const box=document.getElementById("jdelRes");if(!box)return;
+  box.innerHTML=lista.length?`<p class="muted" style="margin:0">${lista.length} ${lista.length===1?"item do acervo encontrado":"itens do acervo encontrados"} neste ${file?"documento":"texto"}. Marque o que quer excluir:</p>
+    <div class="list">${lista.map(j=>`<label class="opt"><input type="checkbox" class="jdsel" value="${j.id}" checked> <span><b>${esc(j.tema)}</b> · ${esc(j.tribunal||"")} ${j.ano||""}<br><span class="muted">${esc(j.texto.slice(0,160))}…</span></span></label>`).join("")}</div>
+    <div class="actions" style="justify-content:flex-end"><button class="btn primary" id="jdelGo">Excluir selecionados</button></div>`:`<div class="empty">Nenhum item do acervo foi encontrado aqui.</div>`;
+  const go=document.getElementById("jdelGo");if(go)go.onclick=()=>{if(!go.dataset.armed){go.dataset.armed=1;go.textContent="Confirmar exclusão";go.style.background="var(--red)";return}
+    const ids=[...document.querySelectorAll(".jdsel:checked")].map(i=>i.value);deleteJuris(ids);closeModal();toast(`${ids.length} excluído${ids.length===1?"":"s"} do acervo`)};
+}
+function abrirExcluir(){
+  modalRoot.innerHTML=`<div class="modal-bg" id="mbg"><div class="modal panel ask" role="dialog" style="width:min(760px,100%)"><h3>Excluir do acervo pela peça ou pelo texto</h3>
+   <p class="muted" style="margin:0">Envie a peça (ou a jurisprudência) que tem o que deve sair do acervo, ou cole o texto da jurisprudência.</p>
+   <label class="drop" for="jDelFile" style="padding:16px"><b>Escolher arquivo</b><span class="muted">.docx, .pdf ou .txt</span><input type="file" id="jDelFile" accept=".docx,.pdf,.txt" hidden></label>
+   <textarea id="jDelTxt" class="search" rows="4" placeholder="Ou cole aqui a jurisprudência"></textarea>
+   <div class="actions"><button class="btn small" id="jDelBuscar">Procurar no acervo</button><button class="btn ghost small" id="jDelCancel">Cancelar</button></div>
+   <div id="jdelRes" class="ask"></div></div></div>`;
+  jDelCancel.onclick=closeModal;mbg.onclick=e=>{if(e.target.id==="mbg")closeModal()};
+  jDelBuscar.onclick=()=>procurarParaExcluir(null,jDelTxt.value);
+  jDelFile.onchange=()=>{if(jDelFile.files[0])procurarParaExcluir(jDelFile.files[0])};
+}
+function abrirColar(){
+  modalRoot.innerHTML=`<div class="modal-bg" id="mbg"><div class="modal panel ask" role="dialog" style="width:min(760px,100%)"><h3>Adicionar jurisprudência ou citação</h3>
+   <p class="muted" style="margin:0">Cole a ementa com a referência no final, do jeito que está na peça ou no Jusbrasil. Pode colar várias, uma por parágrafo.</p>
+   <textarea id="jColTxt" class="search" rows="9" placeholder="RESPONSABILIDADE SUBSIDIÁRIA. ... (TRT-2 - RORSum: 1001103-97.2023.5.02.0079, Relator: ..., publicado em 15/03/2024)"></textarea>
+   <div class="actions" style="justify-content:flex-end"><button class="btn ghost" id="jColCancel">Cancelar</button><button class="btn primary" id="jColGo">Analisar</button></div></div></div>`;
+  jColCancel.onclick=closeModal;jColGo.onclick=()=>{const t=jColTxt.value;closeModal();importarJuris(null,t)};
+}
+function editarJuris(id){
+  const j=JURIS.find(x=>x.id===id);if(!j)return;
+  modalRoot.innerHTML=`<div class="modal-bg" id="mbg"><form class="modal panel" id="jef" style="width:min(760px,100%)"><h3>Editar item do acervo</h3>
+   <div class="grid2"><div class="fld"><label for="je_tema">Tema</label><input id="je_tema" list="jtemas2" value="${esc(j.tema)}"></div><div class="fld"><label for="je_trib">Tribunal e ano</label><input id="je_trib" value="${esc((j.tribunal||"")+(j.ano?" · "+j.ano:""))}" disabled></div></div>
+   <datalist id="jtemas2">${[...new Set([...TEMAS.map(t=>t[0]),...JURIS.map(x=>x.tema)])].map(t=>`<option value="${esc(t)}">`).join("")}</datalist>
+   <div class="fld"><label for="je_pal">Palavras-chave (separe por vírgula)</label><input id="je_pal" value="${esc((j.palavras||[]).join(", "))}"></div>
+   <div class="fld"><label for="je_teor">Teor completo</label><textarea id="je_teor" rows="8">${esc(j.teor)}</textarea></div>
+   <div class="actions" style="justify-content:flex-end"><button type="button" class="btn ghost" id="jeCancel">Cancelar</button><button class="btn primary" type="submit">Salvar</button></div></form></div>`;
+  jeCancel.onclick=closeModal;
+  jef.onsubmit=e=>{e.preventDefault();const teor=je_teor.value.trim();const n=teor!==j.teor?mkJuris(teor,j.secao,j.kind,j.origem):{};
+    saveJuris({...j,...(teor!==j.teor?{teor:n.teor,texto:n.texto,referencia:n.referencia}:{}),tema:je_tema.value.trim()||j.tema,palavras:je_pal.value.split(",").map(x=>x.trim()).filter(Boolean)});closeModal();toast("Acervo atualizado")};
+}
+function jFiltrados(){
+  const toks=normT(jq).split(" ").filter(Boolean);
+  return JURIS.filter(j=>(!jtema||j.tema===jtema)&&(!toks.length||toks.every(tk=>normT([j.tema,...(j.temas||[]),...(j.palavras||[]),j.texto,j.referencia,j.tribunal,j.processo,j.relator,j.origem,j.secao].join(" ")).includes(tk))))
+    .sort((a,b)=>(b.ano||0)-(a.ano||0));
+}
+function acervoTexto(lista,titulo){
+  const temas={};lista.forEach(j=>(temas[j.tema]=temas[j.tema]||[]).push(j));
+  const ord=Object.keys(temas).sort((a,b)=>temas[b].length-temas[a].length);let n=0;
+  return `${titulo}\nGerado em ${br(today())} · ${lista.length} ${lista.length===1?"item":"itens"}\n\nComo usar: envie este arquivo ao Claude e diga a tese ou o tema que você procura. Peça para indicar quais jurisprudências e citações servem e para copiar o teor exatamente como está aqui.\n\nSUMÁRIO\n${ord.map(t=>`- ${t} (${temas[t].length})`).join("\n")}\n\n`+
+   ord.map(t=>`==================== ${t.toUpperCase()} ====================\n\n`+temas[t].map(j=>`[${++n}] ${j.kind==="citacao"?"Citação":"Jurisprudência"} · ${j.tribunal||"—"}${j.ano?" · "+j.ano:""}${j.processo?" · "+j.processo:""}\nPalavras-chave: ${(j.palavras||[]).join("; ")}\nOrigem: ${j.origem||"—"}${j.secao?" · seção: "+j.secao:""}\nTeor:\n${j.teor}\n`).join("\n")).join("\n");
+}
+async function baixarTexto(nome,texto){
+  let dl=null;try{dl=window.claude?.use?await window.claude.use("downloads"):null}catch(e){}
+  if(dl){try{await dl.save({filename:nome,data:texto});return}catch(e){if(e&&e.code!=="unavailable")return}}
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+texto],{type:"text/plain;charset=utf-8"}));a.download=nome;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);
+}
+function copiarTexto(t,msg){navigator.clipboard?.writeText(t).then(()=>toast(msg)).catch(()=>toast("Não consegui copiar automaticamente. Selecione o texto e copie."))}
+function jCard(j){return `<article class="card jcard"><div class="card-top"><div style="min-width:0"><span class="tag">${esc(j.tema)}</span>${j.kind==="citacao"?` <span class="tag t-mensal">Citação</span>`:""}<div class="who" style="font-size:14px">${esc(j.tribunal||"Sem tribunal")}${j.classe?" · "+esc(j.classe):""}${j.ano?" · "+j.ano:""}</div>${j.processo?`<div class="proc">${esc(j.processo)}${j.relator?" · Rel. "+esc(j.relator):""}</div>`:""}</div>${j.ano&&j.ano<2015?`<span class="pill red">Anterior a 2015</span>`:""}</div>
+     <div class="jtxt" tabindex="0">${esc(j.texto)}</div>${j.referencia?`<div class="proc" style="white-space:normal">${esc(j.referencia)}</div>`:""}
+     <div class="chips">${(j.palavras||[]).map(p=>`<button class="chip" data-jpal="${esc(p)}">${esc(p)}</button>`).join("")}</div>
+     ${j.origem?`<span class="muted" style="font-size:12px">Origem: ${esc(j.origem)}${j.secao?" · "+esc(j.secao):""}</span>`:""}
+     <div class="actions" style="justify-content:flex-end"><button class="btn small primary" data-jcopy="${j.id}">Copiar teor inteiro</button><button class="btn small ghost" data-jedit="${j.id}">Editar</button><button class="btn small ghost" data-jdel="${j.id}">Excluir</button></div></article>`}
+function renderJuris(){
+  const acts=`<div class="actions"><label class="btn primary" for="jFile" style="cursor:pointer">Importar peça<input type="file" id="jFile" accept=".docx,.pdf,.txt" hidden></label><button class="btn" data-jcolar="1">+ Colar jurisprudência</button><button class="btn" data-jexcl="1">Excluir pela peça</button><button class="btn" data-jbaixar="all">Baixar acervo</button></div>`;
+  const busy=jBusy?`<div class="panel" style="padding:12px 16px;font-weight:600">${esc(jBusy)}</div>`:"";
+  const L=jFiltrados();
+  /* página de um tema (como abrir um capítulo do livro) */
+  if(jtema){
+    const nC=L.filter(j=>j.kind==="citacao").length;
+    return `<div class="actions"><button class="btn small" data-jlimpar="1">← Voltar ao sumário</button></div>
+    <div class="head"><div><span class="tag">Tema</span><h2>${esc(jtema)}</h2><p>${L.length} ${L.length===1?"item":"itens"}${nC?` · ${L.length-nC} jurisprudências e ${nC} citações`:""}</p></div><div class="actions">${L.length?`<button class="btn" data-jbaixar="filtro">Baixar este tema</button>`:""}</div></div>
+    ${busy}<input class="search" id="jq" placeholder="Pesquisar dentro deste tema" value="${esc(jq)}">
+    <div class="list">${L.map(jCard).join("")||`<div class="empty">Nada encontrado neste tema.</div>`}</div>`;
+  }
+  const cont={};JURIS.forEach(j=>{const c=cont[j.tema]=cont[j.tema]||{j:0,c:0};j.kind==="citacao"?c.c++:c.j++});
+  const porQtd=Object.entries(cont).sort((a,b)=>(b[1].j+b[1].c)-(a[1].j+a[1].c));const max=porQtd[0]?porQtd[0][1].j+porQtd[0][1].c:1;
+  const alfa=Object.entries(cont).sort((a,b)=>a[0].localeCompare(b[0],"pt-BR"));
+  const nCit=JURIS.filter(j=>j.kind==="citacao").length,nAnt=JURIS.filter(j=>j.ano&&j.ano<2015).length;
+  const tribs={};JURIS.forEach(j=>{if(j.tribunal)tribs[j.tribunal]=(tribs[j.tribunal]||0)+1});const topT=Object.entries(tribs).sort((a,b)=>b[1]-a[1]).slice(0,4);
+  return `<div class="head"><div><h2>Jurisprudências</h2><p>Acervo de jurisprudências e citações. Importe uma peça para puxar tudo o que ela cita, abra um tema pelo sumário ou pesquise por palavra-chave.</p></div>${acts}</div>
+  <div class="jsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><input id="jq" placeholder="Pesquise no acervo: ex. limitação temporal, súmula 331, desoneração" value="${esc(jq)}" aria-label="Pesquisar no acervo"></div>
+  ${busy}
+  <section class="panel jtotal"><div><span class="jt-l">Acervo</span><b>${JURIS.length}</b><span>${JURIS.length===1?"item salvo":"itens salvos"}</span></div>
+   <div class="jtotal-d"><span><b>${JURIS.length-nCit}</b> jurisprudências</span><span><b>${nCit}</b> citações</span><span><b>${alfa.length}</b> temas</span>${nAnt?`<span class="red-t"><b>${nAnt}</b> anteriores a 2015</span>`:""}${topT.length?`<span>Tribunais mais citados: ${topT.map(([t,n])=>`${esc(t)} (${n})`).join(" · ")}</span>`:""}</div></section>
+  ${jq?`<section class="ask" id="jres"><div class="card-top"><p class="muted" style="margin:0">${L.length?`${L.length} ${L.length===1?"resultado":"resultados"} para “${esc(jq)}”`:"Nenhum resultado"} · <button class="btn small ghost" data-jlimpar="1">Limpar</button></p>${L.length?`<button class="btn small" data-jbaixar="filtro">Baixar este resultado</button>`:""}</div><div class="list">${L.map(jCard).join("")||`<div class="jnone"><b>Não há nada no acervo sobre “${esc(jq)}”.</b><span>Tente outra palavra, ou importe uma peça e cole jurisprudências sobre esse tema para ele entrar no acervo.</span></div>`}</div></section>`:""}
+  <div class="jgrid">
+   <section class="panel jsum"><h3 class="jh">Sumário</h3>${alfa.length?`<ol class="toc">${alfa.map(([t,c],i)=>`<li><button class="toc-i" data-jtema="${esc(t)}"><span class="toc-n">${i+1}.</span><span class="toc-t">${esc(t)}</span><span class="toc-d"></span><span class="toc-p">${c.j+c.c}</span></button></li>`).join("")}</ol>`:`<div class="empty">O acervo está vazio. Comece importando uma peça.</div>`}</section>
+   <section class="panel jrel"><h3 class="jh">Relatório analítico</h3><p class="muted" style="margin:-4px 0 10px;font-size:12.5px">Temas com mais jurisprudências e citações no acervo</p>
+    ${porQtd.length?`<div class="bars">${porQtd.map(([t,c])=>`<button class="barrow" data-jtema="${esc(t)}" title="${esc(t)}: ${c.j} jurisprudências, ${c.c} citações"><span class="bl">${esc(t)}</span><span class="bt"><span class="bj" style="width:${c.j/max*100}%"></span><span class="bc" style="width:${c.c/max*100}%"></span></span><span class="bn">${c.j+c.c}</span></button>`).join("")}</div>
+    <div class="legend" style="padding:10px 0 0"><span><i style="background:var(--accent)"></i>Jurisprudências</span><span><i style="background:var(--blue)"></i>Citações</span></div>`:`<p class="muted">O gráfico aparece quando houver itens no acervo.</p>`}</section>
+  </div>`;
+}
+
 /* ---------- render ---------- */
-const NAV=[["painel","Painel e calendário"],["prazo","Prazos"],["docs","Documentos e pastas"],["ponto","Registro de ponto"]];
+const NAV=[["painel","Painel e calendário"],["prazo","Prazos"],["docs","Documentos e pastas"],["juris","Jurisprudências"],["ponto","Registro de ponto"]];
 /* guarda a posição da rolagem das listas, para a tela não pular para o topo quando algo é salvo */
 function keepScroll(fn){
   const sel=[".drawer-b",".daylist"];const pos=sel.map(q=>{const el=document.querySelector(q);return el?el.scrollTop:0});
@@ -757,9 +1063,9 @@ function keepScroll(fn){
 function render(){keepScroll(renderNow)}
 function renderNow(){
   ensureRecorrentes();
-  tabs.innerHTML=NAV.map(([k,l])=>{const n=k==="painel"?dayProgress().pct+"%":k==="ponto"?null:items.filter(i=>i.tipo===k&&!isDone(i)).length;
+  tabs.innerHTML=NAV.map(([k,l])=>{const n=k==="painel"?dayProgress().pct+"%":k==="ponto"?null:k==="juris"?JURIS.length:items.filter(i=>i.tipo===k&&!isDone(i)).length;
     return `<button class="tab" data-v="${k}" aria-current="${view===k}"><span>${l}</span>${n===null?"":`<span class="n">${n}</span>`}</button>`}).join("");
-  main.innerHTML=view==="painel"?renderPainel():view==="ponto"?renderPonto():view==="docs"?renderDocs():renderLista("prazo");
+  main.innerHTML=view==="painel"?renderPainel():view==="ponto"?renderPonto():view==="juris"?renderJuris():view==="docs"?renderDocs():renderLista("prazo");
   sideProg.innerHTML=progCard()+feriadoCard();
   renderDrawer();checkCelebrate();
 }
@@ -964,6 +1270,15 @@ document.addEventListener("click",e=>{
     else{const on=!dia.fim;saveDia(t,{fim:on?nowHM():null,saida:on?nowHM():null});toast(on?"Saída registrada às "+nowHM():"Saída removida")}
     return}
   if(b.id==="btnSair"){PASS=null;location.reload();return}
+  if(d.jcolar){abrirColar();return}
+  if(d.jexcl){abrirExcluir();return}
+  if(d.jbaixar){const L=d.jbaixar==="all"?JURIS:jFiltrados();if(!L.length){toast("O acervo está vazio.");return}baixarTexto(`acervo-jurisprudencias${d.jbaixar==="all"?"":"-busca"}-${today()}.txt`,acervoTexto(L,d.jbaixar==="all"?"ACERVO DE JURISPRUDÊNCIAS E CITAÇÕES":"ACERVO DE JURISPRUDÊNCIAS E CITAÇÕES · RESULTADO DA BUSCA"+(jtema?" · tema: "+jtema:"")+(jq?" · busca: "+jq:"")));return}
+  if(d.jtema!==undefined){jtema=d.jtema;jq="";render();window.scrollTo({top:0});return}
+  if(d.jpal){jq=d.jpal;jtema="";render();return}
+  if(d.jlimpar){jq="";jtema="";render();return}
+  if(d.jcopy){const j=JURIS.find(x=>x.id===d.jcopy);if(j)copiarTexto(j.teor,"Teor copiado");return}
+  if(d.jedit){editarJuris(d.jedit);return}
+  if(d.jdel){if(b.dataset.armed){deleteJuris([d.jdel]);toast("Excluído do acervo")}else{b.dataset.armed="1";b.textContent="Confirmar exclusão";b.style.color="var(--red)";setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="Excluir";b.style.color=""}},3000)}return}
   if(b.id==="btnSenha"){openSenha();return}
   if(d.v){try{localStorage.setItem("rp_view",d.v)}catch(err){}view=d.v;search="";statFilter=null;render();window.scrollTo({top:0})}
   else if(d.stat){drawer={stat:d.stat};render()}
@@ -988,6 +1303,7 @@ document.addEventListener("click",e=>{
   else if(d.del){if(b.dataset.armed){removeItem(d.del);toast("Excluído")}else{b.dataset.armed="1";b.textContent="Confirmar exclusão";b.style.color="var(--red)";setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="Excluir";b.style.color=""}},3000)}}
 });
 document.addEventListener("change",e=>{const el=e.target;
+  if(el.id==="jFile"){const f=el.files[0];el.value="";if(f)importarJuris(f);return}
   if(el.id==="pdfIn"){conferirArquivos([...el.files]);return}
   if(el.id==="xlsIn"){importarExcel(el.files[0]);return}
 });
@@ -997,7 +1313,8 @@ document.addEventListener("focusout",e=>{const el=e.target;if(!el.matches||!el.m
   else if(el.dataset.pd){const cur=(dias[el.dataset.pd]||{})[el.dataset.pk]||"";if(el.value!==cur){saveDia(el.dataset.pd,{[el.dataset.pk]:el.value||null});toast("Ponto atualizado")}}});
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches&&e.target.matches('input[type="time"]'))e.target.blur()});
 document.addEventListener("submit",e=>{const f=e.target;if(f.dataset&&f.dataset.nota){e.preventDefault();addNota(f.dataset.nota,f.querySelector("input").value)}});
-document.addEventListener("input",e=>{if(e.target.id==="baseSearch"){baseQ=e.target.value;const pos=e.target.selectionStart;render();const s=document.getElementById("baseSearch");s.focus();s.setSelectionRange(pos,pos);return}
+document.addEventListener("input",e=>{if(e.target.id==="jq"){jq=e.target.value;const pos=e.target.selectionStart;render();const s=document.getElementById("jq");s.focus();s.setSelectionRange(pos,pos);return}
+  if(e.target.id==="baseSearch"){baseQ=e.target.value;const pos=e.target.selectionStart;render();const s=document.getElementById("baseSearch");s.focus();s.setSelectionRange(pos,pos);return}
   if(e.target.id==="search"){search=e.target.value;const pos=e.target.selectionStart;render();const s=document.getElementById("search");s.focus();s.setSelectionRange(pos,pos)}});
 
 /* ---------- robozinho ---------- */
