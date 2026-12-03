@@ -271,6 +271,7 @@ h2{font-family:var(--display);font-weight:400;font-size:24px;margin:0;text-wrap:
 .toc-t{flex:0 1 auto;min-width:0}
 .toc-d{flex:1 1 20px;border-bottom:1.5px dotted color-mix(in srgb,var(--muted) 60%,transparent);transform:translateY(-4px);min-width:16px}
 .toc-p{font-family:var(--mono);font-size:12px;font-weight:600}
+.jdrop{padding:18px 16px}.jdrop svg{width:28px;height:28px;color:var(--accent)}
 .jsearch{display:flex;align-items:center;gap:10px;background:var(--surface);border:2px solid var(--accent);border-radius:14px;padding:4px 16px;box-shadow:0 4px 18px rgba(224,69,127,.12)}
 .jsearch svg{width:22px;height:22px;color:var(--accent);flex:none}
 .jsearch input{flex:1;min-width:0;border:0;background:transparent;padding:12px 0;font-size:16px;outline:none}
@@ -971,7 +972,7 @@ async function procurarParaExcluir(file,texto){
 function abrirExcluir(){
   modalRoot.innerHTML=`<div class="modal-bg" id="mbg"><div class="modal panel ask" role="dialog" style="width:min(760px,100%)"><h3>Excluir do acervo pela peça ou pelo texto</h3>
    <p class="muted" style="margin:0">Envie a peça (ou a jurisprudência) que tem o que deve sair do acervo, ou cole o texto da jurisprudência.</p>
-   <label class="drop" for="jDelFile" style="padding:16px"><b>Escolher arquivo</b><span class="muted">.docx, .pdf ou .txt</span><input type="file" id="jDelFile" accept=".docx,.pdf,.txt" hidden></label>
+   <label class="drop" id="jdeldrop" for="jDelFile" style="padding:16px"><b>Arraste a peça aqui ou clique para escolher</b><span class="muted">.docx, .pdf ou .txt</span><input type="file" id="jDelFile" accept=".docx,.pdf,.txt" hidden></label>
    <textarea id="jDelTxt" class="search" rows="4" placeholder="Ou cole aqui a jurisprudência"></textarea>
    <div class="actions"><button class="btn small" id="jDelBuscar">Procurar no acervo</button><button class="btn ghost small" id="jDelCancel">Cancelar</button></div>
    <div id="jdelRes" class="ask"></div></div></div>`;
@@ -1038,6 +1039,7 @@ function renderJuris(){
   const nCit=JURIS.filter(j=>j.kind==="citacao").length,nAnt=JURIS.filter(j=>j.ano&&j.ano<2015).length;
   const tribs={};JURIS.forEach(j=>{if(j.tribunal)tribs[j.tribunal]=(tribs[j.tribunal]||0)+1});const topT=Object.entries(tribs).sort((a,b)=>b[1]-a[1]).slice(0,4);
   return `<div class="head"><div><h2>Jurisprudências</h2><p>Acervo de jurisprudências e citações. Importe uma peça para puxar tudo o que ela cita, abra um tema pelo sumário ou pesquise por palavra-chave.</p></div>${acts}</div>
+  <label class="drop jdrop" id="jdrop" for="jFile2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0l-4 4m4-4l4 4M5 15v3a2 2 0 002 2h10a2 2 0 002-2v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Arraste a peça aqui para importar</b><span class="muted">ou clique para escolher · .docx, .pdf ou .txt · ele puxa as jurisprudências e citações</span><input type="file" id="jFile2" accept=".docx,.pdf,.txt" hidden></label>
   <div class="jsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><input id="jq" placeholder="Pesquise no acervo: ex. limitação temporal, súmula 331, desoneração" value="${esc(jq)}" aria-label="Pesquisar no acervo"></div>
   ${busy}
   <section class="panel jtotal"><div><span class="jt-l">Acervo</span><b>${JURIS.length}</b><span>${JURIS.length===1?"item salvo":"itens salvos"}</span></div>
@@ -1303,7 +1305,7 @@ document.addEventListener("click",e=>{
   else if(d.del){if(b.dataset.armed){removeItem(d.del);toast("Excluído")}else{b.dataset.armed="1";b.textContent="Confirmar exclusão";b.style.color="var(--red)";setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="Excluir";b.style.color=""}},3000)}}
 });
 document.addEventListener("change",e=>{const el=e.target;
-  if(el.id==="jFile"){const f=el.files[0];el.value="";if(f)importarJuris(f);return}
+  if(el.id==="jFile"||el.id==="jFile2"){const f=el.files[0];el.value="";if(f)importarJuris(f);return}
   if(el.id==="pdfIn"){conferirArquivos([...el.files]);return}
   if(el.id==="xlsIn"){importarExcel(el.files[0]);return}
 });
@@ -1430,9 +1432,15 @@ msgs.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)retur
 });
 msgs.addEventListener("change",e=>{if(e.target.dataset.ptipo){pending[+e.target.dataset.ptipo].tipo=e.target.value}});
 
-["dragover","dragenter"].forEach(t=>document.addEventListener(t,e=>{const z=e.target.closest&&e.target.closest("#drop");if(z){e.preventDefault();z.classList.add("over")}}));
-document.addEventListener("dragleave",e=>{const z=e.target.closest&&e.target.closest("#drop");if(z)z.classList.remove("over")});
-document.addEventListener("drop",e=>{const z=e.target.closest&&e.target.closest("#drop");if(!z)return;e.preventDefault();z.classList.remove("over");conferirArquivos([...e.dataTransfer.files].filter(f=>/pdf$/i.test(f.name)||f.type==="application/pdf"))});
+/* arrastar arquivos: Contato Diário (#drop), importar peça (#jdrop) e excluir pela peça (#jdeldrop) */
+const DZ="#drop,#jdrop,#jdeldrop";
+["dragover","dragenter"].forEach(t=>document.addEventListener(t,e=>{const z=e.target.closest&&e.target.closest(DZ);if(z){e.preventDefault();z.classList.add("over")}}));
+document.addEventListener("dragleave",e=>{const z=e.target.closest&&e.target.closest(DZ);if(z&&!z.contains(e.relatedTarget))z.classList.remove("over")});
+document.addEventListener("drop",e=>{const z=e.target.closest&&e.target.closest(DZ);if(!z)return;e.preventDefault();z.classList.remove("over");const fs=[...e.dataTransfer.files];
+  if(z.id==="drop"){conferirArquivos(fs.filter(f=>/pdf$/i.test(f.name)||f.type==="application/pdf"));return}
+  const f=fs.find(f=>/\.(docx|pdf|txt)$/i.test(f.name));if(!f){toast("Arraste um arquivo .docx, .pdf ou .txt.");return}
+  if(z.id==="jdrop")importarJuris(f);else procurarParaExcluir(f)});
+["dragover","drop"].forEach(t=>window.addEventListener(t,e=>{if(!(e.target.closest&&e.target.closest(DZ)))e.preventDefault()}));
 /* aviso de 18h30: relatório do fim do dia ainda não enviado (ponto de saída) */
 const OT_START=18*60+30, OT_MAX=120;
 function tickOT(){
