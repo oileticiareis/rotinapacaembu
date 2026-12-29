@@ -452,6 +452,25 @@ nav{background:rgba(255,255,255,.7);backdrop-filter:blur(14px);-webkit-backdrop-
 .head h2{font-size:38px}
 .subtab[aria-current="true"]{background:linear-gradient(120deg,var(--accent),#ee86ad);border-color:transparent}
 .stat,.hc{transition:transform .12s}.hc:hover{transform:translateY(-1px)}
+
+/* cortina do escritório */
+.h-office .curt{position:absolute;top:0;bottom:0;width:52%;z-index:2;pointer-events:none;
+ background:repeating-linear-gradient(90deg,#f7c3d7 0 14px,#fbd9e6 14px 26px,#f2b0ca 26px 34px,#fbd9e6 34px 46px);
+ box-shadow:inset 0 -30px 40px -20px rgba(170,60,110,.25)}
+.h-office .curt.l{left:0;transform:translateX(-101%);border-radius:0 0 40px 0}
+.h-office .curt.r{right:0;transform:translateX(101%);border-radius:0 0 0 40px}
+.h-office .curt.top{left:0;right:0;width:auto;bottom:auto;height:26px;transform:none;background:linear-gradient(#e98fb3,#f2b0ca);box-shadow:0 4px 10px -4px rgba(170,60,110,.4);z-index:3}
+.h-office.anim .curt.l,.h-office.anim .curt.r{transition:transform .7s cubic-bezier(.6,.05,.3,1)}
+.h-office.closed .curt.l,.h-office.closed .curt.r{transform:none}
+.h-office.closed{background:#fbd9e6}
+.of-curt{position:absolute;z-index:4;top:34px;right:12px;border:1px solid #fff;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:99px;padding:6px 12px;font-size:12px;font-weight:700;color:var(--accent);box-shadow:0 6px 16px -10px rgba(150,40,90,.5);cursor:pointer}
+.h-office .of-place{top:34px}
+.h-office.closed .of-place{display:none}
+.h-office.closed .of-ov{z-index:4;left:50%;right:auto;top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(86%,360px)}
+.h-office.closed .of-ov .tp{grid-template-columns:1fr;justify-items:center;text-align:center;gap:8px;padding:22px 24px;border-radius:22px}
+.h-office.closed .of-ov .dk-clock{font-size:46px}
+.h-office.closed .of-ov .actions{justify-content:center}
+.h-office.closed .of-ov .tp>*{grid-column:1/-1}
 </style>
 
 <div class="ot" id="ot" hidden role="alert"></div>
@@ -1437,7 +1456,7 @@ function passo(t){
  const e=S.ela;e.modo=trabalhando?'digita':'pausa';e.passo(T,dt);e.troca();passaClima(T);if(S.mo){S.mo.modo=trabalhando?'senta':'deita';S.mo.passo(T,dt)}vapor(S.can,T);
  const a=calma?0:Math.sin(T*.12)*.08,d=W/H<1.2?4.2:3.4;CAM.position.set(Math.sin(a)*d,1.5,.25+Math.cos(a)*d);CAM.lookAt(0,1.06,0);
  R3.render(S.s,CAM)}
-return{lugar:LUGAR,monta(el){if(host!==el){host&&ro.unobserve(host);host=el;el.prepend(R3.domElement);ro.observe(el);mede()}if(!vivo&&!document.hidden){vivo=true;ant=0;requestAnimationFrame(passo)}},modo(v){trabalhando=v}};
+return{lugar:LUGAR,monta(el){if(host!==el){host&&ro.unobserve(host);host=el;el.prepend(R3.domElement);ro.observe(el);mede()}if(!vivo&&!document.hidden){vivo=true;ant=0;requestAnimationFrame(passo)}},modo(v){trabalhando=v},solta(){if(host){ro.unobserve(host);host=null}R3.domElement.remove();vivo=false}};
 })();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&OFFICE)window.dispatchEvent(new Event("office-wake"))});
 
@@ -1522,16 +1541,18 @@ function tmrState(){const T=tmr(),st=T?T.status:"idle";
   const btns=st==="running"?`<button class="btn small" data-tmr="fim">Finalizar o dia</button>`:st==="auto"?`<button class="btn small primary" data-tmr="go">Retomar</button><button class="btn small" data-tmr="fim">Finalizar</button>`:st==="done"?`<button class="btn small" data-tmr="go">Voltar a trabalhar</button>`:`<button class="btn small primary" data-tmr="go">Iniciar</button>`;
   return {T,st,msg,btns}}
 function tmrPanel(){const {T,st,msg,btns}=tmrState();return `<div class="tp ${st==="running"?"on":""}"><span class="tp-l"><span class="dk-dot"></span>Horas de hoje</span><span class="dk-clock" data-clock>${fmtClock(tmrElapsed(T))}</span><span class="dk-msg">${esc(msg)}</span><div class="actions">${btns}</div></div>`}
+let cortina=(()=>{try{return localStorage.getItem("rp_cortina")==="1"}catch(e){return false}})();
 function attachOffice(){
   const h=view==="painel"?document.getElementById("officeHero"):(!dockMin?document.querySelector("#dock .dk-scene"):null);
+  if(cortina){OFFICE&&OFFICE.solta();return}
   if(!h)return;
   if(OFFICE){OFFICE.modo((tmr()||{}).status==="running");OFFICE.monta(h)}else if(!h.querySelector("svg.scene"))h.insertAdjacentHTML("afterbegin",AVATAR);
 }
 function renderDock(){
   const {T,st}=tmrState(),run=st==="running",hide=view==="painel";
-  dock.hidden=hide;dock.className="dock "+(run?"running":"")+(dockMin?" min":"");
+  dock.hidden=hide;dock.className="dock "+(run?"running":"")+(dockMin?" min":"")+(cortina?" closed":"");
   if(!hide)dock.innerHTML=dockMin?`<button class="dk-mini" data-tmr="max" aria-label="Abrir o escritório"><span class="dk-dot"></span><span data-clock>${fmtClock(tmrElapsed(T))}</span></button>`
-   :`<div class="dk-scene"></div>${tmrPanel()}<button class="dk-min" data-tmr="min" aria-label="Minimizar">–</button>`;
+   :`${cortina?"":'<div class="dk-scene"></div>'}${tmrPanel()}<button class="dk-min" data-tmr="min" aria-label="Minimizar">–</button>`;
   const hp=document.getElementById("officePanel");if(hp)hp.innerHTML=tmrPanel();
   const oh=document.getElementById("officeHero");if(oh)oh.classList.toggle("running",run);
   attachOffice();
@@ -1539,6 +1560,11 @@ function renderDock(){
 document.addEventListener("click",e=>{const b=e.target.closest("[data-tmr]");if(!b)return;const a=b.dataset.tmr,st=(tmr()||{}).status;
   if(a==="go")startTimer();
   else if(a==="fim"){if(st==="running"&&!b.dataset.armed){b.dataset.armed=1;b.textContent="Confirmar: finalizar";b.classList.add("primary");setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="Finalizar o dia";b.classList.remove("primary")}},3500);return}finalizarDia()}
+  else if(a==="cortina"){cortina=!cortina;try{localStorage.setItem("rp_cortina",cortina?"1":"0")}catch(err){}
+    const oh=document.getElementById("officeHero");
+    if(oh){if(!cortina)attachOffice();oh.classList.add("anim");requestAnimationFrame(()=>oh.classList.toggle("closed",cortina));
+      const bt=oh.querySelector(".of-curt");if(bt)bt.innerHTML=cortina?"Abrir cortina":"Fechar cortina";
+      setTimeout(()=>{if(cortina)attachOffice();renderDock()},750)}else renderDock()}
   else if(a==="lugar"){const v=lugarAtual()==="paca"?"casa":"paca";try{localStorage.setItem("rp_lugar",JSON.stringify({d:today(),v}))}catch(err){}toast(v==="paca"?"Hoje: Escritório Pacaembu":"Hoje: Home office");render()}
   else if(a==="min"){dockMin=true;try{localStorage.setItem("rp_dockmin","1")}catch(err){}renderDock()}
   else if(a==="max"){dockMin=false;try{localStorage.setItem("rp_dockmin","0")}catch(err){}renderDock()}});
@@ -1596,7 +1622,7 @@ function hero(){
   return `<section class="hero panel hero2"><div class="h-left"><span class="h-date">${now.toLocaleDateString("pt-BR",{weekday:"long",day:"2-digit",month:"long"})}</span><div class="hero-top"><div style="min-width:0"><h2>${titulo}</h2><p>${frase} Estes são os seus prazos de hoje:</p></div>
    <div class="hero-side">${tempHTML()}<div class="carga" title="${nivel[1]} Hoje: ${carga.n} prazo${carga.n===1?"":"s"} · dia cheio ≈ ${carga.ref} (média dos seus dias)"><span class="muted">Seu dia hoje</span><b style="color:${nivel[3]}">${nivel[0]}</b><span class="seg">${[1,2,3].map(x=>`<i style="background:${x<=nivel[2]?nivel[3]:"var(--line)"}"></i>`).join("")}</span></div></div></div>
    <div class="hchips">${chips}</div></div>
-   <div class="h-office" id="officeHero"><button class="of-place" data-tmr="lugar" title="Trocar o cenário só por hoje">${lugarAtual()==="paca"?"Escritório Pacaembu":"Home office"} <span>trocar</span></button><div class="of-ov" id="officePanel">${tmrPanel()}</div></div></section>`;
+   <div class="h-office${cortina?" closed":""}" id="officeHero"><div class="curt l"></div><div class="curt r"></div><div class="curt top"></div><button class="of-curt" data-tmr="cortina" title="Esconder o escritório e deixar só o cronômetro">${cortina?"Abrir cortina":"Fechar cortina"}</button><button class="of-place" data-tmr="lugar" title="Trocar o cenário só por hoje">${lugarAtual()==="paca"?"Escritório Pacaembu":"Home office"} <span>trocar</span></button><div class="of-ov" id="officePanel">${tmrPanel()}</div></div></section>`;
 }
 let drawer=null;
 function renderDrawer(){
